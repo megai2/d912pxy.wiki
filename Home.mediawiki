@@ -1,7 +1,8 @@
 Welcome to the d912pxy wiki!
 
-[Installing]
+[[Installing|Installing]]
 
-[Performance collection enabled build manual]
+[[Performance collection enabled build manual|Release_ps_manual]]
+
 
 
