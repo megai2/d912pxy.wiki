@@ -76,9 +76,9 @@ Various counters
 
 Allows library to accumulate frame time statistic with dependance on draw call count.
 
-Saving of this data performed only on clean exit of application.
+_Saving of this data performed only on clean exit of application._
 
-Data are saved in 1024x1024 png image with next legend:
+Data are saved in 1024x1024 png image named performance_graph.png in working directory, with next legend:
 
 ```
   X: 8 batch calls/point starting at 0 batches on left
