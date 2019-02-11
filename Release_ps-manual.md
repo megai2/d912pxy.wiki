@@ -9,11 +9,14 @@ Allows library to track and collect next data:
 3. Some derived values
 
 All data is written in realtime to local log file in P7Logs folder by P7 library.
+
 While being optimized, this adds some extra overhead, keep this in mind!
 
 ## Using *.p7d files
 
-To open this files you need to install a baical server application from [here](http://baical.net/downloads.html)([direct link](http://baical.net/files/BaicalServer.x64.v5.0.1.0.msi))
+To open this files you need to install a baical server application from 
+
+[here](http://baical.net/downloads.html)([direct link](http://baical.net/files/BaicalServer.x64.v5.0.1.0.msi))
 
 Open and import your p7d file.
 
@@ -27,6 +30,7 @@ You should see at least 4 items inside of newly imported Gw2-64.exe line.
 ### dheap metrics
 
 Group: Slots
+
 Number of free descriptor heap slots.
 
 1. srv - shader resource view heap slots, that used to store textures/buffers descriptors
@@ -37,6 +41,7 @@ Number of free descriptor heap slots.
 ### iframe metrics
 
 Group: time
+
 Basic frame time data
 
 1. sync - time of frame that was spend in synchronisation between threads
@@ -44,6 +49,7 @@ Basic frame time data
 3. exec - time of frame that was spend waiting for GPU work to be finished
 
 Group: overhead
+
 API overhead time
 
 1. vstream - time spend on vertex stream related calls
@@ -52,6 +58,7 @@ API overhead time
 3. total - sum of 1,2 and 3
 
 Group: derived
+
 values derived from other counters
 
 1. prep per batch - time spend in Start-End period for one batch
@@ -59,6 +66,7 @@ values derived from other counters
 3. app prep - % of "prep" time that was spend in app code, multiplied by 100
 
 Group: counters
+
 Various counters
 
 1. draws - how many DrawIndexedPrimitive calls was made in one frame
@@ -67,6 +75,7 @@ Various counters
 # PERFORMANCE_GRAPH_WRITE 
 
 Allows library to accumulate frame time statistic with dependance on draw call count.
+
 Saving of this data performed only on clean exit of application.
 
 Data are saved in 1024x1024 png image with next legend:
