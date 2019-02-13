@@ -2,6 +2,9 @@ Welcome to the d912pxy wiki!
 
 [[Installing|Installing]]
 
+[[Reporting crashes|Reporting crashes]]
+[[Reporting visual errors|Reporting visual errors]]
+
 [[Release_pp manual|Performance collection enabled build manual]]
 
 
