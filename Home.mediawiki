@@ -6,6 +6,8 @@ Welcome to the d912pxy wiki!
 
 [[Reporting visual errors|Reporting visual errors]]
 
+[[HLSL recompilation and loading|HLSL recompilation and loading]]
+
 [[Release_pp manual|Performance collection enabled build manual]]
 
 
