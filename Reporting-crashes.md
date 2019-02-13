@@ -1,0 +1,22 @@
+  Do not ask game support about these crashes!
+  
+  If your game crashes without d912pxy don't ask about this here because d912pxy does zero modification to the game data.
+  
+  Make sure that the game runs without d912pxy!
+  
+  Next, update your driver and directx9.
+  
+  (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
+  
+  Then, if you are still here, post your issue [here](https://github.com/megai2/d912pxy/issues/13) with 
+  
+    1. Log file form P7logs
+    2. Crash.dmp and d912pxy_crash.txt if you have it    
+    3. Way to reproduce crash
+    
+  If you are asked to run debug version do this
+ 
+   **0. Debug version writes ton of data, do not run it for a long time!**
+   1. Install Release_d by installer (Use standart release? N => 3)
+   2. Run the game and reproduce the error
+   3. Send the log file or/and Crash.dmp to github
