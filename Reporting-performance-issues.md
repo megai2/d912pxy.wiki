@@ -1,4 +1,5 @@
   1. Check that you not hit VRAM or RAM limits. If you hit it, do not report anything about performance.
+  1.2. Check that your GPU works in high-power mode, there is reports on odd behaivour for some GPU's. Use special programs/driver settings to force high-power behaivour or workaround this by running any program on background that GPU recognizes for high-power behaivour.
   2. Test performance only on clean d912pxy, without any chainload / overlay. I can't take care about other code.
   3. Check original DX9 first! If original setup have unnatural drop of performance in your suggested scanario, it may be dependent on game engine, not DX9 or DX12.
   4. **Be shure that there is nothing on your system eating your own precious computational power.** 
