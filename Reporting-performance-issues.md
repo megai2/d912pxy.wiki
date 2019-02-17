@@ -1,6 +1,6 @@
   1. Check that you not hit VRAM or RAM limits. If you hit it, do not report anything about performance.
 
-  1.2. Check that your GPU works in high-power mode, there is reports on odd behaivour for some GPU's. 
+     1.2. Check that your GPU works in high-power mode, there is reports on odd behaivour for some GPU's. 
 
 Use special programs/driver settings to force high-power behaivour.
 
