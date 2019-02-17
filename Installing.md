@@ -33,3 +33,9 @@ Performance results are depend on your hardware.
 1. Run d912pxy/install.exe
 2. Choose remove by entering 2
 3. Remove d912pxy folder
+
+# Working with Debug build
+
+The common problem with debug build is absence of "Graphics tools" on system, that are removed somehow on system updates.
+
+To fix this, install "Graphics tools" on your own or follow [manual](https://www.thewindowsclub.com/install-graphics-tools-in-windows-10)
