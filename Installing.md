@@ -23,10 +23,11 @@ Performance results are depend on your hardware.
 # Installing
 
 1. Disable all overlay software.
-2. Download latest release [from here](https://github.com/megai2/d912pxy/releases).
-3. Unpack it into the game folder, so d912pxy folder is in game root folder. (Next to Gw2-64.exe)
-4. Run d912pxy/install.exe (if you not see install.exe after unpacking, ask your windows defender about this)
-5. Use default install by pressing "Enter" till programm exits or choose custom install according to programm output.
+2. Recommended: Select Windowed/Windowed fullscreen resolution in game graphics settings.
+3. Download latest release [from here](https://github.com/megai2/d912pxy/releases).
+4. Unpack it into the game folder, so d912pxy folder is in game root folder. (Next to Gw2-64.exe)
+5. Run d912pxy/install.exe (if you not see install.exe after unpacking, ask your windows defender about this)
+6. Use default install by pressing "Enter" till programm exits or choose custom install according to programm output.
 
 # Uninstalling
 
