@@ -22,7 +22,7 @@ Performance results are depend on your hardware.
 
 # Installing
 
-1. Disable all overlay software. 
+1. Disable all overlay software. [Compatible overlays](https://github.com/megai2/d912pxy/issues/38)
 2. Delete all not compatible mods and mod files from game bin64 folder or delete whole bin64 folder to redownload it on startup.
 3. Recommended: Select Windowed/Windowed fullscreen resolution in game graphics settings.
 4. Download latest release [from here](https://github.com/megai2/d912pxy/releases).
