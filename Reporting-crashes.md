@@ -7,6 +7,8 @@
   Next, update your driver and directx9.
   
   (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
+
+  Next, be sure you are on latest release of d912pxy.
   
   Then, if you are still here, post your issue [here](https://github.com/megai2/d912pxy/issues/13) with 
   
