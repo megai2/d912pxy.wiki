@@ -12,7 +12,7 @@ Welcome to the d912pxy wiki!
 
 [[Release_pp manual|Performance collection enabled build manual]]
 
-[[Release_pb manual|Dx9-Dx12 performance benching enabled build info]]
+[[Release_pb build|Dx9-Dx12 performance benching enabled build info]]
 
 
 
