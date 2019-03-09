@@ -4,7 +4,7 @@ A default config file will be recreated should no config file be found.
 
 ## **[Pooling]**
 
-**upload_alloc_step** : Valid values are from 0(will use different algorithm) to 1024. If you are experiencing gameplay hangs try lowering this value.
+**upload_alloc_step** : Valid values are from 0(will use different algorithm) to 1024. The performance impact of this value will vary greatly depending on your personal hardware configuration. Try different values (1-1024) or leave at 0.
 
 **upload_limits** : Limits in Hex. Increasing these values will increase memory usage.
 
