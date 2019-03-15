@@ -6,13 +6,41 @@ Currently missing config entries **will not** be auto-added. Recommend you move 
 
 ## **[Pooling]**
 
-**upload_alloc_step** : Valid values are from 0(will use different algorithm) to 1024. The performance impact of this value will vary greatly depending on your personal hardware configuration. Try different values (1-1024) or leave at 0.
+**upload_alloc_step** 
 
-**upload_limits** : Limits in Hex. Increasing these values will increase memory usage.
+Size of memory region in megabytes allocated for upload objects to feed from.
+Valid values are 0-1024. Use default 0 or config according to your hardware.
 
-**vstream_limits** : Limits in Hex. Increasing these values will increase memory usage.
+**upload_limits** 
 
-**surface_limits** : Increasing this value will increase memory usage.
+Pooling limits for upload objects. 
+
+Format is:
+```0xXXXX YYYY .... LZW```
+
+XXXX - amount of objects in hex with memory category 0 that will persist after deletion
+
+YYYY - same as XXXX but for memory category 1, etc
+
+memory category 0 - 65kb sized objects
+
+memory category 1 - 65kb*2 sized objects, etc.
+
+Z - pool warmup, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
+
+W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
+
+**vstream_limits** 
+
+Same as upload_limits but for vertex/index buffers.
+
+**surface_limits** 
+
+Format: WXXXX in hex
+
+W - same as W in other limit config entris
+
+XXXX - amount of presistent objects for every W-H-FMT-MIPS "keyed" surface
 
 **lifetime** : Lifetime is time object holded in memory before deletion. Increasing this value will increase memory usage.
 
@@ -21,42 +49,32 @@ Currently missing config entries **will not** be auto-added. Recommend you move 
 
 **period** : Cleanup period is time between cleanups. Increasing this value will increase memory usage.
 
-**subsleep** : 
+**subsleep** : Time to wait after object deletion.
 
 
 ## **[samplers]**
-**min_lod=0** : Default is 0
+**min_lod** : Default is 0. Sets minimum texture MIP level to use.
 
 ## **[sdb]**
-PSO cache (fixes some incomplete single shot renders)
+Shader database configuration (fixes some incomplete single shot renders)
 
-**keep_pairs**=1
+**keep_pairs**: If 1 - keep shader pairs after original shader deletion
 
-**use_pso_precompile**=3
+**use_pso_precompile**: 1 - allow to save shader pair pso mappings at runtime, 2 - allow to load & precompile pso for saved shader pairs at startup, 3 - both
 
-**use_pso_key_cache**=3
+**use_pso_key_cache**: 1 - allow read pso key cache at startup, 2 - allow write pso key cache at runtime, 3 - allow rw
 
 ## **[replay]** 
-Draw list construction performed on multiple threads.
+Replay mechanism configuration
 
-**mt**=1
+**mt**: 1 - use mulithreaded replay
 
-**threads**=4 : Max is 4.
+**threads**: amount of threads used to perform replay operations, 4 is max
 
 
 ## Notes
 
-Each section in the limits are a number of resources with specific size that are not deleted when they are not used.
-
-L00 = do not warm up pools, delete objects with delay
-
-L10 = warm up pools, delete objects with delay
-
-L01 = do not warm up pools, delete objects instantly
-
-The first 0 in surface_limits corresponds to objects deletion (I'm not really sure what Megai was referring to here.)
-
-
+TODO arrange this nicely 
 
 
 
