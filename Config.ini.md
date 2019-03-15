@@ -1,6 +1,8 @@
-TODO: Cleanup. 
+TODO: Cleanup. Right now this is mostly just a loose collection of notes on the quickly changing config file.
 
 A default config file will be recreated should no config file be found.
+
+Currently missing config entries **will not** be auto-added. Recommend you move your current config and let a new config be created. Then go in and adjust back to your liking.
 
 ## **[Pooling]**
 
@@ -20,6 +22,27 @@ A default config file will be recreated should no config file be found.
 **period** : Cleanup period is time between cleanups. Increasing this value will increase memory usage.
 
 **subsleep** : 
+
+
+## **[samplers]**
+**min_lod=0** : Default is 0
+
+## **[sdb]**
+PSO cache (fixes some incomplete single shot renders)
+
+**keep_pairs**=1
+
+**use_pso_precompile**=3
+
+**use_pso_key_cache**=3
+
+## **[replay]** 
+Draw list construction performed on multiple threads.
+
+**mt**=1
+
+**threads**=4 : Max is 4.
+
 
 ## Notes
 
