@@ -13,7 +13,7 @@
   Then, if you are still here, post your issue [here](https://github.com/megai2/d912pxy/issues/13) with 
   
     1. Log file form P7logs
-    2. Crash.dmp and d912pxy_crash.txt if you have it    
+    2. Crash.dmp and d912pxy_crash.txt if you have it (d912pxy_crash.txt contains your Windows 'UserName', consider finding/replacing it prior to upload)
     3. Way to reproduce crash
     
   If you are asked to run debug version do this
