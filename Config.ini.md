@@ -71,6 +71,9 @@ Replay mechanism configuration
 
 **threads**: amount of threads used to perform replay operations, 4 is max
 
+## **[upload]** 
+
+**tex_async**: async texture load
 
 ## Notes
 
