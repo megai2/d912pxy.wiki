@@ -8,6 +8,10 @@
   
   (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
 
+  If you see something related to missing DLL file, also try to install MSVC redistributable 
+ 
+  (link to vc redist https://aka.ms/vs/15/release/vc_redist.x64.exe)
+
   Next, be sure you are on latest release of d912pxy.
 
   Next, if you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
