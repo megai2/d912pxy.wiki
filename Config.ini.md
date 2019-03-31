@@ -67,7 +67,7 @@ Shader database configuration (fixes some incomplete single shot renders)
 ## **[replay]** 
 Replay mechanism configuration
 
-**mt**: 1 - use mulithreaded replay
+**mt**: 1 - use mulithreaded replay; 0 - use passthru replay
 
 **threads**: amount of threads used to perform replay operations, 4 is max
 
