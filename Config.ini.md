@@ -9,7 +9,7 @@ Currently missing config entries **will not** be auto-added. Recommend you move 
 **upload_alloc_step** 
 
 Size of memory region in megabytes allocated for upload objects to feed from.
-Valid values are 0-1024. Use default 0 or config according to your hardware.
+Valid values are 0-1024. Use default 0 or config according to your hardware. If you experience small hitches, try lower this value.
 
 **upload_limits** 
 
