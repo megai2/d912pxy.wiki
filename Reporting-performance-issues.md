@@ -1,6 +1,6 @@
   1. Check that you **do not hit VRAM or RAM limits**. If you hit it, do not report anything about performance.
 
-     - Check that your GPU works in high-power mode, there is reports on odd behaviour for some GPUs. 
+     - Check whether your GPU works in high-power mode, there is reports on odd behaviour for some GPUs. 
 
      Use special programs/driver settings to force high-power behaviour.
 
@@ -27,7 +27,7 @@
   
      - No other hardware related issues.
   
-  6. Install Release_pp by installer (Use standart release? N => 2)
-  7. Run game, try to repeat performance drop 2-3 times, better with a time markers from game start.
-  8. Exit game properly, with no crash.
+  6. Install _**Release_pp**_ by installer (Use standart release? N => 2)
+  7. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
+  8. Exit the game properly, with no crash.
   9. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs and performance_graph.png from game root folder.
