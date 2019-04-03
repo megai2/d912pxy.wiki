@@ -1,33 +1,31 @@
-  1. Check that you not hit VRAM or RAM limits. If you hit it, do not report anything about performance.
+  1. Check that you **do not hit VRAM or RAM limits**. If you hit it, do not report anything about performance.
 
-     1.2. Check that your GPU works in high-power mode, there is reports on odd behaivour for some GPU's. 
+     - Check that your GPU works in high-power mode, there is reports on odd behaviour for some GPUs. 
 
-     Use special programs/driver settings to force high-power behaivour.
+     Use special programs/driver settings to force high-power behaviour.
 
-     Or workaround this by running any program on background that GPU recognizes for high-power behaivour.
+     Or workaround this by running any program on background that GPU recognizes for high-power behaviour.
 
-  2. Test performance only on clean d912pxy, without any chainload / overlay. I can't take care about other code.
-  3. Check original DX9 first! If original setup have unnatural drop of performance in your suggested scanario, it may be dependent on game engine, not DX9 or DX12.
-  4. **Be shure that there is nothing on your system eating your own precious computational power.** 
+  2. Test performance only on clean d912pxy, without any chainload/overlay. I can't handle other mods' performance impact.
+  3. Check the original DX9 first! If original setup have unnatural drop of performance in your suggested scenario, it may be dependent on the game engine, not DX9 or DX12.
+  4. **Be sure that there is nothing on your system eating your own precious computational power.** 
   
-     4.1. Antiviruses - mostly working on a realtime, they eat ton of performance. 
+     - Antiviruses - mostly working on a realtime, they eat ton of performance.  
+       _Solution_: turn them off when you testing performance  
+  
+     - Windows 10 bloatware - updates, updates of updates, installer of updates, installer of modules that install modules installing updates, collectors, inner background tasks, faulty self restarting apps that generates reports and all other things.  
+     _Solution_: Wait for a "quiet" time on your system or optimize it either by hand or by some tools.
+  
+     - Other programs in background - commonly there is something running, like web browser.  
+     _Solution_: turn this programms off when you testing performance.
+  
+  5. **Be sure that your hardware is healthy**
+  
+     - Cooling systems are clean and effective.
 
-     Solution: turn them off when you testing performance  
+     - HDD/SSD are working without hitches.
   
-     4.2. Windows 10 bloatware - updates,updates of updates, installer of updates, installer of modules that install modules installing updates, collectors, inner background tasks, faulty self restarting apps that generates reports and all other things.
-     Solution: Wait for a "quiet" time on your system or optimize it either by hand or by some tools.
-  
-     4.3. Other programs in background - commonly there is something running, like web browser. 
-
-     Solution: turn this programms off when you testing performance.
-  
-  5. **Be shure that your hardware is healthy**
-  
-     5.1. Cooling systems are clean and effective.
-
-     5.2. HDD/SSD are working without hitches.
-  
-     5.3. No other hardware related issues.
+     - No other hardware related issues.
   
   6. Install Release_pp by installer (Use standart release? N => 2)
   7. Run game, try to repeat performance drop 2-3 times, better with a time markers from game start.
