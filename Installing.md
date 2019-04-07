@@ -16,25 +16,25 @@
 4. 16Gb system RAM
 
 
-Performance results are depend on your hardware.
-*Do not expect huge performance benefit if your system is in overload on plain DX9*
+Performance results are dependant on your hardware.
+*Do not expect huge performance benefits if your system is already in overload on plain DX9*
 
 
 # Installing
 
 1. Disable all overlay software. [Compatible overlays](https://github.com/megai2/d912pxy/issues/38)
-2. Delete all not compatible mods and mod files from game bin64 folder or delete whole bin64 folder to redownload it on startup.
+2. Delete all incompatible mods and mod files from game bin64 folder. Alternatively delete the entire bin64 and it will be recreated the next time you launch the game.
 3. Recommended: Select Windowed/Windowed fullscreen resolution in game graphics settings.
-4. Download latest release [from here](https://github.com/megai2/d912pxy/releases).
-5. Unpack it into the game folder, so d912pxy folder is in game root folder. (Next to Gw2-64.exe)
-6. Run d912pxy/install.exe (if you not see install.exe after unpacking, ask your windows defender about this)
-7. Use default install by pressing "Enter" till programm exits or choose custom install according to programm output.
+4. Download the latest release [from here](https://github.com/megai2/d912pxy/releases).
+5. Unpack it into the game folder, so that the unpacked d912pxy folder is in the game's root folder (next to Gw2-64.exe). 
+6. Run the install.exe within the unpacked d912pxy folder (if you do not see install.exe after unpacking, check your Windows Defender activity). Windows Defender might block the execution of the installer. In that case click the "show more" label and another button will appear in the bottom right, which will allow you to run it anyways. 
+7. Use default installation parameters by pressing "Enter" until the program exits or choose custom install according to your preferences.
 
 # Uninstalling
 
 1. Run d912pxy/install.exe
 2. Choose remove by entering 2
-3. Remove d912pxy folder
+3. Manually remove the d912pxy folder
 
 # Working with Debug build
 
