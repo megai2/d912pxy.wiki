@@ -23,7 +23,7 @@ Performance results are dependant on your hardware.
 # Installing
 
 1. Disable all overlay software. [Compatible overlays](https://github.com/megai2/d912pxy/issues/38)
-2. Delete all incompatible mods and mod files from the game's bin64 folder. Alternatively delete the entire bin64 and it will be recreated the next time you launch the game.
+2. Delete all incompatible mods and mod files from the game's bin64 folder. Alternatively delete the entire bin64 folder and it will be recreated the next time you launch the game.
 3. Recommended: Select Windowed/Windowed fullscreen resolution in game graphics settings.
 4. Download the latest release [from here](https://github.com/megai2/d912pxy/releases).
 5. Unpack it into the game folder, so that the unpacked d912pxy folder is in the game's root folder (next to Gw2-64.exe). 
