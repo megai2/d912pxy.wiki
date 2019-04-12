@@ -10,7 +10,7 @@
   3. Check the original DX9 first! If original setup have unnatural drop of performance in your suggested scenario, it may be dependent on the game engine, not DX9 or DX12.
   4. **Be sure that there is nothing on your system eating your own precious computational power.** 
   
-     - Antiviruses - mostly working on a realtime, they eat ton of performance.  
+     - Antiviruses - mostly working on a realtime, they eat ton of performance, and some of them have a good habit of intrusive scanning that bug out code.
        _Solution_: turn them off when you testing performance  
   
      - Windows 10 bloatware - updates, updates of updates, installer of updates, installer of modules that install modules installing updates, collectors, inner background tasks, faulty self restarting apps that generates reports and all other things.  
