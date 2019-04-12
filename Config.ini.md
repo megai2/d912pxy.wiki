@@ -73,7 +73,7 @@ Replay mechanism configuration
 
 ## **[upload]** 
 
-**tex_async**: max length of async texture load queue
+**tex_async**: max length of async texture load queue. 0 to disable. Range of 5-10 suggested.
 
 ## Notes
 
