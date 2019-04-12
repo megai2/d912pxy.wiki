@@ -29,7 +29,7 @@ and some of them have a good habit of intrusive scanning that bug out code.
   
      - No other hardware related issues.
   
-  6. Install _**Release_pp**_ by installer (Use standart release? N => 2)
+  6. If you still encounter issues, install _**Release_pp**_ by installer (Use standart release? N => 2)
   7. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
   8. Exit the game properly, with no crash.
   9. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs and performance_graph.png from game root folder.
