@@ -4,4 +4,3 @@ This build will run dx9 API if performance_graph_dx9.png file is not present in 
 
 Running dx9 API will result in performance_graph_dx9.png file created upon exiting the game.
 
-Then you can put both images into pattern https://yadi.sk/i/iidAXvMH55jg9Q , adding extra info on your hw and bench scenario.
