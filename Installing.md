@@ -7,7 +7,7 @@
 3. 1GB VRAM
 4. 6GB system RAM
 
-**Proper work on minimal hardware specifications is NOT GUARANTIED!**
+**Proper work on minimal hardware specifications is NOT GUARANTEED!**
 
 **Recommended**:
 1. Windows 10
