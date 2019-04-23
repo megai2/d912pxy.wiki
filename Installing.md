@@ -37,6 +37,10 @@ Performance results are dependant on your hardware.
 2. Choose "Remove" by entering 2 during the fifth input prompt 
 3. Manually remove the d912pxy folder 
 
+# Updating
+
+Follow install instructions or do clean install(Unistall->Install) if d912pxy is not working after update.
+
 # Working with Debug build
 
 The common problem with debug build is absence of "Graphics tools" on system, that are removed somehow on system updates.
