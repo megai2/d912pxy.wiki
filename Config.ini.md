@@ -71,6 +71,21 @@ Replay mechanism configuration
 
 **threads**: amount of threads used to perform replay operations, 4 is max
 
+r208+:
+
+## **[mt]**
+
+```
+r208+
+replay=1
+replay_threads=1
+vstream_ctor=1 <= new one, will offload constructors to upload thread if 1
+surface_ctor=1 <= same but for textures
+```
+
+
+
+
 ## **[upload]** 
 
 **tex_async**: max length of async texture load queue. 0 to disable. Range of 5-10 suggested.
