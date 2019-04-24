@@ -64,24 +64,17 @@ Shader database configuration (fixes some incomplete single shot renders)
 
 **use_pso_key_cache**: 1 - allow read pso key cache at startup, 2 - allow write pso key cache at runtime, 3 - allow rw
 
-## **[replay]** 
-Replay mechanism configuration
-
-**mt**: 1 - use mulithreaded replay; 0 - use passthru replay
-
-**threads**: amount of threads used to perform replay operations, 4 is max
-
-r208+:
-
 ## **[mt]**
 
-```
-r208+
-replay=1
-replay_threads=1
-vstream_ctor=1 <= new one, will offload constructors to upload thread if 1
-surface_ctor=1 <= same but for textures
-```
+**replay**: 1- Use mulithreaded replay; 0 - use passthru replay
+
+**replay_threads**: Amount of threads used to perform replay operations, 4 is max
+
+**vstream_ctor**: Offload constructors to upload thread if 1
+
+**surface_ctor**: Offload textures to upload thread if 1
+
+
 
 
 
