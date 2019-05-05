@@ -9,7 +9,7 @@ Currently missing config entries **will not** be auto-added. Recommend you move 
 **upload_alloc_step** 
 
 Size of memory region in megabytes allocated for upload objects to feed from.
-Valid values are 0-1024. Use default 0 or config according to your hardware. If you experience small hitches, try lowering this value.
+Valid values are 0-1024. Use default or config according to your hardware. If you experience small hitches, try lowering this value. Very high values (>256) can negatively affect performance.
 
 **upload_limits** 
 
@@ -26,7 +26,7 @@ memory category 0 - 65kb sized objects
 
 memory category 1 - 65kb*2 sized objects, etc.
 
-Z - pool warmup, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
+Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
 
 W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
 
@@ -49,20 +49,22 @@ XXXX - amount of presistent objects for every W-H-FMT-MIPS "keyed" surface
 
 **period** : Cleanup period is time between cleanups. Increasing this value will increase memory usage.
 
-**subsleep** : Time to wait after object deletion.
+**subsleep** : Time to wait after object deletion. Very high values (>1000), and very low values (<50), can negatively affect performance. Default is 250
 
 
 ## **[samplers]**
 **min_lod** : Default is 0. Sets minimum texture MIP level to use.
 
 ## **[sdb]**
-Shader database configuration (fixes some incomplete single shot renders)
+Shader database configuration (fixes some incomplete single shot renders).
 
 **keep_pairs**: If 1 - keep shader pairs after original shader deletion
 
-**use_pso_precompile**: 1 - allow to save shader pair pso mappings at runtime, 2 - allow to load & precompile pso for saved shader pairs at startup, 3 - both
+**use_pso_precompile**: 0 - disable, 1 - allow to save shader pair pso mappings at runtime, 2 - allow to load & precompile pso for saved shader pairs at startup, 3 - both. This will increase memory usage.
 
-**use_pso_key_cache**: 1 - allow read pso key cache at startup, 2 - allow write pso key cache at runtime, 3 - allow rw
+**use_pso_key_cache**: 0 - disable, 1 - allow read pso key cache at startup, 2 - allow write pso key cache at runtime, 3 - allow rw. This will increase memory usage.
+
+**allow_pp_suffix**: Helps with debugging shaders. Default is 1
 
 ## **[mt]**
 
@@ -74,14 +76,9 @@ Shader database configuration (fixes some incomplete single shot renders)
 
 **surface_ctor**: Offload textures to upload thread if 1
 
-
-
-
-
-
 ## **[upload]** 
 
-**tex_async**: max length of async texture load queue. 0 to disable. Range of 5-10 suggested.
+**tex_async**: Max length of async texture load queue. 0 to disable. Range of 5-10.
 
 ## Notes
 
