@@ -392,6 +392,8 @@ Will help to snag some lag time from render thread .(~8-37ms spikes)
 
 ## **[upload]** 
 
+Upload threads configuration
+
 ### **tex_async**
 
 Async texture upload queue
