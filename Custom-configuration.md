@@ -4,12 +4,42 @@ A default config file will be recreated should no config file be found.
 
 Currently missing config entries **will not** be auto-added. Recommend you move your current config and let a new config be created. Then go in and adjust back to your liking.
 
+There are several sections in that file:
+
+1. [**pooling**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#pooling) 
+1. [**samplers**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#samplers) 
+1. [**cleanup**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#cleanup) 
+1. [**sdb**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#sdb) 
+1. [**mt**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#mt) 
+1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
+1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
+1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
+1. [**query**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#query) 
+1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
+
 ## **[Pooling]**
 
-**upload_alloc_step** 
+Configures pooling mechanism limitations and behaivor
+
+### **upload_alloc_step** 
 
 Size of memory region in megabytes allocated for upload objects to feed from.
-Valid values are 0-1024. Use default or config according to your hardware. If you experience small hitches, try lowering this value. Very high values (>256) can negatively affect performance.
+
+**Default**: 16
+
+**Valid values**: 0-1024. 
+
+**Comment**: 
+
+Use default or config according to your hardware. 
+
+If you experience small hitches, try lowering this value. 
+
+Very high values (>256) can negatively affect performance.
+
+Setting this to 0 will increase RAM and VRAM commitement.
+
+***
 
 **upload_limits** 
 
