@@ -42,8 +42,8 @@ Performance results are dependant on your hardware.
 
 Follow install instructions or do clean install(Unistall->Install) if d912pxy is not working after update.
 
-# Working with Debug build
+# Working with "dx_debug=1"
 
-The common problem with debug build is absence of "Graphics tools" on system, that are removed somehow on system updates.
+The common problem with debug runtime is absence of "Graphics tools" on system, that are removed somehow on system updates.
 
 To fix this, install "Graphics tools" on your own or follow [manual](https://www.thewindowsclub.com/install-graphics-tools-in-windows-10)
