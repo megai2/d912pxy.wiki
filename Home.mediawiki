@@ -14,5 +14,7 @@ Welcome to the d912pxy wiki!
 
 [[Release_pb build|Dx9-Dx12 performance benching enabled build info]]
 
+[[Custom configuration|Custom configuration]]
+
 
 
