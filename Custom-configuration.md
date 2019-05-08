@@ -388,6 +388,26 @@ Offload surface construction of textures to upload thread if 1
 
 Will help to snag some lag time from render thread .(~8-37ms spikes)
 
+***
+
 ## **[upload]** 
 
-**tex_async**: Max length of async texture load queue. 0 to disable. Range of 5-10.
+### **tex_async**: 
+
+Async texture load queue
+
+**Default**: 0
+
+**Valid values**: 0, 5-10
+
+**Comment**:
+
+Max length of async texture load queue. 0 to disable. Range of 5-10.
+
+
+
+
+
+
+
+
