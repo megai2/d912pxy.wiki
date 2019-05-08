@@ -1,4 +1,4 @@
-TODO: Cleanup. Right now this is mostly just a loose collection of notes on the quickly changing config file.
+You can custom configure d912pxy by editing d912pxy/config.ini file after first d912pxy run.
 
 A default config file will be recreated should no config file be found.
 
