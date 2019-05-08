@@ -31,6 +31,7 @@ Performance results are dependant on your hardware.
 7. Run the install.exe within the unpacked d912pxy folder (if you do not see install.exe after unpacking, check your Windows Defender activity). Windows Defender might block the execution of the installer. In that case click the "show more" label and another button will appear in the bottom right, which will allow you to run it anyways. 
 8. Use default installation parameters by pressing "Enter" until the program exits or choose custom install according to your preferences.
 9. You should see d912pxy/log.txt file created after game run if you installed it correctly.
+10. Optional: [Custom configure](https://github.com/megai2/d912pxy/wiki/Custom-configuration) d912pxy for your hardware and needs 
 
 # Uninstalling
 
