@@ -4,3 +4,9 @@ This build will run dx9 API if performance_graph_dx9.png file is not present in 
 
 Running dx9 API will result in performance_graph_dx9.png file created upon exiting the game.
 
+Now removed, use config to use that functionality.
+
+"perf_graph=1" to generate performance_graph for dx12
+"use_dx9=1" to generate performance_graph for dx9
+
+
