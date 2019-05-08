@@ -340,6 +340,8 @@ Replay mt behaivour config
 
 Setting 0 will reduce RAM and CPU usage but increase overall API overhead on render thread.
 
+***
+
 ### **replay_threads**: 
 
 Amount of replay threads
@@ -354,6 +356,8 @@ Amount of threads used to perform replay operations, 4 is max.
 Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx settings)
 Also helps to parallelize load on low single core CPUs.
 
+***
+
 ### **vstream_ctor**: 
 
 Vstream constructor offload
@@ -367,6 +371,8 @@ Vstream constructor offload
 Offload constructors to upload thread if 1
 
 Will help to snag some lag time from render thread.(~3ms spikes)
+
+***
 
 ### **surface_ctor**: 
 
