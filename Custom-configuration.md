@@ -322,13 +322,65 @@ Helps with debugging shaders. Default is 1
 
 # **[mt]**
 
-**replay**: 1- Use mulithreaded replay; 0 - use passthru replay
+Various multithreading related features configuration
 
-**replay_threads**: Amount of threads used to perform replay operations, 4 is max
+### **replay**
 
-**vstream_ctor**: Offload constructors to upload thread if 1
+Replay mt behaivour config
 
-**surface_ctor**: Offload textures to upload thread if 1
+**Default**: 1
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+1 - Use mulithreaded replay
+
+0 - use passthru replay
+
+Setting 0 will reduce RAM and CPU usage but increase overall API overhead on render thread.
+
+### **replay_threads**: 
+
+Amount of replay threads
+
+**Default**: 1
+
+**Valid values**: 1-4
+
+**Comment**: 
+
+Amount of threads used to perform replay operations, 4 is max.
+Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx settings)
+Also helps to parallelize load on low single core CPUs.
+
+### **vstream_ctor**: 
+
+Vstream constructor offload
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Offload constructors to upload thread if 1
+
+Will help to snag some lag time from render thread.(~3ms spikes)
+
+### **surface_ctor**: 
+
+Surface constructor offload
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Offload surface construction of textures to upload thread if 1
+
+Will help to snag some lag time from render thread .(~8-37ms spikes)
 
 ## **[upload]** 
 
