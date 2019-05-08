@@ -342,7 +342,7 @@ Setting 0 will reduce RAM and CPU usage but increase overall API overhead on ren
 
 ***
 
-### **replay_threads**: 
+### **replay_threads**
 
 Amount of replay threads
 
@@ -358,7 +358,7 @@ Also helps to parallelize load on low single core CPUs.
 
 ***
 
-### **vstream_ctor**: 
+### **vstream_ctor**
 
 Vstream constructor offload
 
@@ -366,7 +366,7 @@ Vstream constructor offload
 
 **Valid values**: 0-1
 
-**Comment**: 
+**Comment**:
 
 Offload constructors to upload thread if 1
 
@@ -374,7 +374,7 @@ Will help to snag some lag time from render thread.(~3ms spikes)
 
 ***
 
-### **surface_ctor**: 
+### **surface_ctor**
 
 Surface constructor offload
 
@@ -392,17 +392,23 @@ Will help to snag some lag time from render thread .(~8-37ms spikes)
 
 ## **[upload]** 
 
-### **tex_async**: 
+### **tex_async**
 
-Async texture load queue
+Async texture upload queue
 
 **Default**: 0
 
-**Valid values**: 0, 5-10
+**Valid values**: 0-INF
 
 **Comment**:
 
-Max length of async texture load queue. 0 to disable. Range of 5-10.
+Max length of async texture load queue. 0 to disable. 
+
+When > 0 will keep textures on upload queue if frame is rendered before that queue is empty.
+
+Range of 5-10 is somewhat recommended.
+
+Setting too high can create memory trashing if CPU can't keep with upload requests from game.
 
 
 
