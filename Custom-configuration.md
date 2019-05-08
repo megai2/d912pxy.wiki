@@ -1,526 +1,526 @@
-You can custom configure d912pxy by editing d912pxy/config.ini file after first d912pxy run.
+	You can custom configure d912pxy by editing d912pxy/config.ini file after first d912pxy run.
 
-A default config file will be recreated should no config file be found.
+	A default config file will be recreated should no config file be found.
 
-Currently missing config entries **will not** be auto-added. Recommend you move your current config and let a new config be created. Then go in and adjust back to your liking.
+	Currently missing config entries **will not** be auto-added. Recommend you move your current config and let a new config be created. Then go in and adjust back to your liking.
 
-There are several sections in that file:
+	There are several sections in that file:
 
-1. [**pooling**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#pooling) 
-1. [**samplers**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#samplers) 
-1. [**cleanup**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#cleanup) 
-1. [**sdb**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#sdb) 
-1. [**mt**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#mt) 
-1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
-1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
-1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
-1. [**query**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#query) 
-1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
+	1. [**pooling**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#pooling) 
+	1. [**samplers**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#samplers) 
+	1. [**cleanup**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#cleanup) 
+	1. [**sdb**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#sdb) 
+	1. [**mt**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#mt) 
+	1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
+	1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
+	1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
+	1. [**query**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#query) 
+	1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
 
-# **[pooling]**
+	# **[pooling]**
 
-Configures pooling mechanism limitations and behaivor
+	Configures pooling mechanism limitations and behaivor
 
-### **upload_alloc_step** 
+	### **upload_alloc_step** 
 
-Size of memory region in megabytes allocated for upload objects to feed from.
+	Size of memory region in megabytes allocated for upload objects to feed from.
 
-**Default**: 16
+	**Default**: 16
 
-**Valid values**: 0-1024. 
+	**Valid values**: 0-1024. 
 
-**Comment**: 
+	**Comment**: 
 
-Use default or config according to your hardware. 
+	Use default or config according to your hardware. 
 
-If you experience small hitches, try lowering this value. 
+	If you experience small hitches, try lowering this value. 
 
-Very high values (>256) can negatively affect performance.
+	Very high values (>256) can negatively affect performance.
 
-Setting this to 0 will increase RAM and VRAM commitement.
+	Setting this to 0 will increase RAM and VRAM commitement.
 
-***
+	***
 
-### **upload_limits** 
+	### **upload_limits** 
 
-Pooling limits for upload objects. 
+	Pooling limits for upload objects. 
 
-**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
+	**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
 
-**Valid values**: 
+	**Valid values**: 
 
-String formatted as:
-```0xXXXX YYYY .... LZW```
+	String formatted as:
+	```0xXXXX YYYY .... LZW```
 
-where
+	where
 
-XXXX - amount of objects in hex with memory category 0 that will persist after deletion
+	XXXX - amount of objects in hex with memory category 0 that will persist after deletion
 
-YYYY - same as XXXX but for memory category 1, etc
+	YYYY - same as XXXX but for memory category 1, etc
 
-memory category 0 - 65kb sized objects
+	memory category 0 - 65kb sized objects
 
-memory category 1 - 65kb*2 sized objects, etc.
+	memory category 1 - 65kb*2 sized objects, etc.
 
-Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
+	Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
 
-W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
+	W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
 
-**Comment**: 
+	**Comment**: 
 
-Upload objects are created for every CPU to GPU memory transfers.
+	Upload objects are created for every CPU to GPU memory transfers.
 
-DX12 object creation and memory allocation is slow thing, that is why d912pxy tries to keep objects in memory for some period of time.
+	DX12 object creation and memory allocation is slow thing, that is why d912pxy tries to keep objects in memory for some period of time.
 
-Default configuration will never keep objects in memory for whole run, instead it will collect them on GC thread for removal after some period.
+	Default configuration will never keep objects in memory for whole run, instead it will collect them on GC thread for removal after some period.
 
-Changing this config line you can force some objects to persist thru whole game run, ultimately cutting object creation/memory allocation and object deletion/memory deallocation times.
+	Changing this config line you can force some objects to persist thru whole game run, ultimately cutting object creation/memory allocation and object deletion/memory deallocation times.
 
-Giving fact that gw2 creates, deletes many many objects and also uploads big amount of data to gpu in realtime, this setting can be very impactfull on camera pan / dynamic object scenes.
+	Giving fact that gw2 creates, deletes many many objects and also uploads big amount of data to gpu in realtime, this setting can be very impactfull on camera pan / dynamic object scenes.
 
-Increasing peristent objects amounts will increase RAM and VRAM usage!
+	Increasing peristent objects amounts will increase RAM and VRAM usage!
 
-Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
+	Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
 
-***
+	***
 
-### **vstream_limits** 
+	### **vstream_limits** 
 
-Pooling limits for vstream objects
+	Pooling limits for vstream objects
 
-**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
+	**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
 
-**Valid values**: 
+	**Valid values**: 
 
-String formatted as:
-```0xXXXX YYYY .... LZW```
+	String formatted as:
+	```0xXXXX YYYY .... LZW```
 
-where
+	where
 
-XXXX - amount of objects in hex with memory category 0 that will persist after deletion
+	XXXX - amount of objects in hex with memory category 0 that will persist after deletion
 
-YYYY - same as XXXX but for memory category 1, etc
+	YYYY - same as XXXX but for memory category 1, etc
 
-memory category 0 - 65kb sized objects
+	memory category 0 - 65kb sized objects
 
-memory category 1 - 65kb*2 sized objects, etc.
+	memory category 1 - 65kb*2 sized objects, etc.
 
-Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
+	Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
 
-W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
+	W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
 
-**Comment**: 
+	**Comment**: 
 
-Almost the same option as "upload_limits" but for vstream objects.
+	Almost the same option as "upload_limits" but for vstream objects.
 
-vstream objects are index buffers and vertex buffers.
+	vstream objects are index buffers and vertex buffers.
 
-While gw2 uses some buffer caching, this is not 100% working approach as many of that buffers are destroyed/created on interframe.
+	While gw2 uses some buffer caching, this is not 100% working approach as many of that buffers are destroyed/created on interframe.
 
-Increasing persistency limit on this objects will help on camera pan and heavy dynamic scenes.
+	Increasing persistency limit on this objects will help on camera pan and heavy dynamic scenes.
 
-Increasing peristent objects amounts will increase RAM and VRAM usage!
+	Increasing peristent objects amounts will increase RAM and VRAM usage!
 
-Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
+	Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
 
-***
+	***
 
-### **surface_limits** 
+	### **surface_limits** 
 
-Pooling limits for surfaces
+	Pooling limits for surfaces
 
-**Default**: 00000
+	**Default**: 00000
 
-**Valid values**: 
+	**Valid values**: 
 
-String formatted as:
-"WXXXX" in hex
+	String formatted as:
+	"WXXXX" in hex
 
-W - same as W in other limit config entris
-XXXX - amount of presistent objects for every width-height-format-mipLevels-rt/ds "keyed" surface
+	W - same as W in other limit config entris
+	XXXX - amount of presistent objects for every width-height-format-mipLevels-rt/ds "keyed" surface
 
-**Comment**: 
+	**Comment**: 
 
-This option works in same manner as other limits, but have a little difference.
+	This option works in same manner as other limits, but have a little difference.
 
-Game are using many surfaces with different width, height, format, mip levels and even types.
+	Game are using many surfaces with different width, height, format, mip levels and even types.
 
-This creates big amount of unique groups that can't be that easy categorized to make config string.
+	This creates big amount of unique groups that can't be that easy categorized to make config string.
 
-Instead of per group config, this config is global for all surface pooling groups!
+	Instead of per group config, this config is global for all surface pooling groups!
 
-Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this config option 
+	Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this config option 
 
-**WILL GREATLY INCREASE VRAM AND RAM USAGE WHILE ULTIMATELY REDUCING FRAME STUTTER & LAG** 
+	**WILL GREATLY INCREASE VRAM AND RAM USAGE WHILE ULTIMATELY REDUCING FRAME STUTTER & LAG** 
 
-**DO NOT TOUCH THIS IF YOU HAVE LESS THEN 16 GB RAM / 4-8 GB VRAM**
+	**DO NOT TOUCH THIS IF YOU HAVE LESS THEN 16 GB RAM / 4-8 GB VRAM**
 
-***
+	***
 
-### **lifetime** 
+	### **lifetime** 
 
-Time in ms object holded in memory before deletion.
+	Time in ms object holded in memory before deletion.
 
-**Default**: 10000
+	**Default**: 10000
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**:
+	**Comment**:
 
-Increasing this will keep objects in memory for longer periods after deletion, increasing memory usage but lowering object recreation lag
-Decreasing this will increase object recreation lag and reduce memory usage.
+	Increasing this will keep objects in memory for longer periods after deletion, increasing memory usage but lowering object recreation lag
+	Decreasing this will increase object recreation lag and reduce memory usage.
 
-# **[samplers]**
+	# **[samplers]**
 
-Configuraion on texture samplers
+	Configuraion on texture samplers
 
-### **min_lod** 
+	### **min_lod** 
 
-Minimum texture MIP level to use.
+	Minimum texture MIP level to use.
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**: 
+	**Comment**: 
 
-Higher this setting, lower resolution of textures are seen on screen.
+	Higher this setting, lower resolution of textures are seen on screen.
 
-Settting to high value will eleminate texture lookup to single value making things look like in cheap mobile game.
+	Settting to high value will eleminate texture lookup to single value making things look like in cheap mobile game.
 
-# **[cleanup]**
+	# **[cleanup]**
 
-Defines behaivour of cleanup thread
+	Defines behaivour of cleanup thread
 
-### **period** 
+	### **period** 
 
-Time between cleanup runs.
+	Time between cleanup runs.
 
-**Default**: 10000
+	**Default**: 10000
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**: 
+	**Comment**: 
 
-Increasing this will help to keep some objects alive for more time increasing RAM usage and reducing recreation lag and also reduce some CPU usage.
+	Increasing this will help to keep some objects alive for more time increasing RAM usage and reducing recreation lag and also reduce some CPU usage.
 
-Decreacing will increase CPU usage, reduce RAM usage and increase recreation lag.
+	Decreacing will increase CPU usage, reduce RAM usage and increase recreation lag.
 
-***
+	***
 
-### **subsleep** 
+	### **subsleep** 
 
-Time to wait after object deletion. 
+	Time to wait after object deletion. 
 
-**Default**: 250
+	**Default**: 250
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**: 
+	**Comment**: 
 
-This is the time to wait between serial object deletion to fight off batch-like deconstruction that create lots of lag.
+	This is the time to wait between serial object deletion to fight off batch-like deconstruction that create lots of lag.
 
-Very high values (>1000), and very low values (<50), can negatively affect performance. 
+	Very high values (>1000), and very low values (<50), can negatively affect performance. 
 
-Setting too high can create endless cleanup loop that will greatly reduce performance!
+	Setting too high can create endless cleanup loop that will greatly reduce performance!
 
-# **[sdb]**
+	# **[sdb]**
 
-Shader database configuration
+	Shader database configuration
 
-### **keep_pairs** 
+	### **keep_pairs** 
 
-Keep or delete unused shader pairs
+	Keep or delete unused shader pairs
 
-**Default**: 1
+	**Default**: 1
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-If 1 - keep shader pairs after original shader deletion.
+	If 1 - keep shader pairs after original shader deletion.
 
-If 0 - delete them.
+	If 0 - delete them.
 
-Keeping shader pairs helps on rare lag spike(gw2::device_uncache) but ends in increase of RAM/VRAM usage on long game runs
-Also needed for PSO precompile feature.
+	Keeping shader pairs helps on rare lag spike(gw2::device_uncache) but ends in increase of RAM/VRAM usage on long game runs
+	Also needed for PSO precompile feature.
 
-***
+	***
 
-### **use_pso_precompile**
+	### **use_pso_precompile**
 
-How to use PSO precompilation
+	How to use PSO precompilation
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-3
+	**Valid values**: 0-3
 
-**Comment**: 
+	**Comment**: 
 
-Will not work without keep_pairs=1 and use_pso_key_cache=1 or 3
+	Will not work without keep_pairs=1 and use_pso_key_cache=1 or 3
 
-```
-0 - disable
-1 - allow to save shader pair pso mappings at runtime
-2 - allow to load & precompile pso for saved shader pairs at startup
-3 - both
-```
+	```
+	0 - disable
+	1 - allow to save shader pair pso mappings at runtime
+	2 - allow to load & precompile pso for saved shader pairs at startup
+	3 - both
+	```
 
-PSO precompile data are saved to d912pxy/pck/pso_precompile.pck
+	PSO precompile data are saved to d912pxy/pck/pso_precompile.pck
 
-**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+	**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
 
-This will increase memory usage from startup. 
+	This will increase memory usage from startup. 
 
-Keeping running game with 1 or 3 will keep increasing amount of PSO to precompile, i.e. increasing RAM/VRAM usage more and more.
+	Keeping running game with 1 or 3 will keep increasing amount of PSO to precompile, i.e. increasing RAM/VRAM usage more and more.
 
-Suggest running 3 for some time and then setting this to 2.
+	Suggest running 3 for some time and then setting this to 2.
 
-***
+	***
 
-### **use_pso_key_cache**
+	### **use_pso_key_cache**
 
-How to cache PSO keys
+	How to cache PSO keys
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-3
+	**Valid values**: 0-3
 
-**Comment**: 
+	**Comment**: 
 
-```
-0 - disable
-1 - allow read pso key cache at startup
-2 - allow write pso key cache at runtime
-3 - allow rw
-```
+	```
+	0 - disable
+	1 - allow read pso key cache at startup
+	2 - allow write pso key cache at runtime
+	3 - allow rw
+	```
 
-PSO keys are saved to d912pxy/pck/pso_cache.pck
+	PSO keys are saved to d912pxy/pck/pso_cache.pck
 
-**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+	**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
 
-This will increase memory usage from startup.
+	This will increase memory usage from startup.
 
-Keeping running game with 2 or 3 will keep increasing amount of PSO keys, i.e. increasing RAM usage more and more.
+	Keeping running game with 2 or 3 will keep increasing amount of PSO keys, i.e. increasing RAM usage more and more.
 
-Suggest running 3 for some time and then setting this to 1.
+	Suggest running 3 for some time and then setting this to 1.
 
-***
+	***
 
-### **allow_pp_suffix**
+	### **allow_pp_suffix**
 
-Allow HLSL recompiler to use pp suffix
+	Allow HLSL recompiler to use pp suffix
 
-**Default**: 1
+	**Default**: 1
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-Helps with debugging shaders. Default is 1
+	Helps with debugging shaders. Default is 1
 
 
-# **[mt]**
+	# **[mt]**
 
-Various multithreading related features configuration
+	Various multithreading related features configuration
 
-### **replay**
+	### **replay**
 
-Replay mt behaivour config
+	Replay mt behaivour config
 
-**Default**: 1
+	**Default**: 1
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-1 - Use mulithreaded replay
+	1 - Use mulithreaded replay
 
-0 - use passthru replay
+	0 - use passthru replay
 
-Setting 0 will reduce RAM and CPU usage but increase overall API overhead on render thread.
+	Setting 0 will reduce RAM and CPU usage but increase overall API overhead on render thread.
 
-***
+	***
 
-### **replay_threads**
+	### **replay_threads**
 
-Amount of replay threads
+	Amount of replay threads
 
-**Default**: 1
+	**Default**: 1
 
-**Valid values**: 1-4
+	**Valid values**: 1-4
 
-**Comment**: 
+	**Comment**: 
 
-Amount of threads used to perform replay operations, 4 is max.
-Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx settings)
-Also helps to parallelize load on low single core CPUs.
+	Amount of threads used to perform replay operations, 4 is max.
+	Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx settings)
+	Also helps to parallelize load on low single core CPUs.
 
-***
+	***
 
-### **vstream_ctor**
+	### **vstream_ctor**
 
-Vstream constructor offload
+	Vstream constructor offload
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**:
+	**Comment**:
 
-Offload constructors to upload thread if 1
+	Offload constructors to upload thread if 1
 
-Will help to snag some lag time from render thread.(~3ms spikes)
+	Will help to snag some lag time from render thread.(~3ms spikes)
 
-***
+	***
 
-### **surface_ctor**
+	### **surface_ctor**
 
-Surface constructor offload
+	Surface constructor offload
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-Offload surface construction of textures to upload thread if 1
+	Offload surface construction of textures to upload thread if 1
 
-Will help to snag some lag time from render thread .(~8-37ms spikes)
+	Will help to snag some lag time from render thread .(~8-37ms spikes)
 
-***
+	***
 
-# **[log]**
+	# **[log]**
 
-### **p7config**
+	### **p7config**
 
-P7 init string
+	P7 init string
 
-**Default**: /P7.Pool=32768 /P7.Sink=FileBin
+	**Default**: /P7.Pool=32768 /P7.Sink=FileBin
 
-**Valid values**: http://baical.net/p7.html look for manual on init string
+	**Valid values**: http://baical.net/p7.html look for manual on init string
 
-**Comment**: 
+	**Comment**: 
 
-Used on debug, Release_pp, Release_d builds. 
+	Used on debug, Release_pp, Release_d builds. 
 
-By default will save logs to p7logs dir.
+	By default will save logs to p7logs dir.
 
-Cutting FileBin part will redirect log to active localhost p7 logserver.
+	Cutting FileBin part will redirect log to active localhost p7 logserver.
 
-***
+	***
 
-### **perf_graph**
+	### **perf_graph**
 
-Enable FPS vs draw calls graph saving on exit
+	Enable FPS vs draw calls graph saving on exit
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-0 - disable graph collection & save
+	0 - disable graph collection & save
 
-1 - enable it, will be saved in performance_graph.png
+	1 - enable it, will be saved in performance_graph.png
 
-***
+	***
 
-# **[upload]** 
+	# **[upload]** 
 
-Upload threads configuration
+	Upload threads configuration
 
-### **tex_async**
+	### **tex_async**
 
-Async texture upload queue
+	Async texture upload queue
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**:
+	**Comment**:
 
-Max length of async texture load queue. 0 to disable. 
+	Max length of async texture load queue. 0 to disable. 
 
-When > 0 will keep textures on upload queue if frame is rendered before that queue is empty.
+	When > 0 will keep textures on upload queue if frame is rendered before that queue is empty.
 
-Range of 5-10 is somewhat recommended.
+	Range of 5-10 is somewhat recommended.
 
-Setting too high can create memory trashing if CPU can't keep with upload requests from game.
+	Setting too high can create memory trashing if CPU can't keep with upload requests from game.
 
-# **[misc]**
+	# **[misc]**
 
-Various settings without category
+	Various settings without category
 
-### ***gpu_timeout***
+	### **gpu_timeout**
 
-GPU execute timeout time in ms
+	GPU execute timeout time in ms
 
-**Default**: 5000
+	**Default**: 5000
 
-**Valid values**: 0-INF
+	**Valid values**: 0-INF
 
-**Comment**: 
+	**Comment**: 
 
-Windows DXGI can lockup system videofeed (it is 2019, welcome to the club!), so d912pxy have tracking and reset algorithm on this behaivor.
+	Windows DXGI can lockup system videofeed (it is 2019, welcome to the club!), so d912pxy have tracking and reset algorithm on this behaivor.
 
-This can false trigger if something like RenderDoc is capturing frame.
+	This can false trigger if something like RenderDoc is capturing frame.
 
-Or this can false trigger if your GPU can't handle frame (by default if you have 0.2 FPS)
+	Or this can false trigger if your GPU can't handle frame (by default if you have 0.2 FPS)
 
-Setting this too low will increace false trigger possibility, setting this too high will increase lag on fullscreen focus switch while preventing false triggers.
+	Setting this too low will increace false trigger possibility, setting this too high will increase lag on fullscreen focus switch while preventing false triggers.
 
-***
+	***
 
-### ***dx_debug***
+	### **dx_debug**
 
-Enable DX12 debug runtime
+	Enable DX12 debug runtime
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-If 1 will load debug runtime of DX12 and DXGI allowing to record/debug various error/info messages
+	If 1 will load debug runtime of DX12 and DXGI allowing to record/debug various error/info messages
 
-Do not set 1 for normal usage as it will increase CPU, RAM, VRAM, GPU usage and API overhead greatly!
+	Do not set 1 for normal usage as it will increase CPU, RAM, VRAM, GPU usage and API overhead greatly!
 
-***
+	***
 
-### ***use_dx9***
+	### **use_dx9**
 
-Use internal DX9 proxy to record DX9 performance graph
+	Use internal DX9 proxy to record DX9 performance graph
 
-**Default**: 0
+	**Default**: 0
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to performance_graph_dx9.png
+	If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to performance_graph_dx9.png
 
-***
+	***
 
-# ***[query]***
+	# **[query]**
 
-Defines query stub behaivour
+	Defines query stub behaivour
 
-### ***occlusion***
+	### **occlusion**
 
-**Default**: 1
+	**Default**: 1
 
-**Valid values**: 0-1
+	**Valid values**: 0-1
 
-**Comment**: 
+	**Comment**: 
 
-If 1 will return 1 on all query results
+	If 1 will return 1 on all query results
 
-If 0 will return 0 on all query results
+	If 0 will return 0 on all query results
 
-# ***[end]***
+	# ***[end]***
 
-Marks end of config file, do not touch this section.
+	Marks end of config file, do not touch this section.
 
 
 
