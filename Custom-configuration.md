@@ -17,7 +17,7 @@ There are several sections in that file:
 1. [**query**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#query) 
 1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
 
-## **[Pooling]**
+# **[pooling]**
 
 Configures pooling mechanism limitations and behaivor
 
