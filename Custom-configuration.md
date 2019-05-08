@@ -170,29 +170,157 @@ Time in ms object holded in memory before deletion.
 Increasing this will keep objects in memory for longer periods after deletion, increasing memory usage but lowering object recreation lag
 Decreasing this will increase object recreation lag and reduce memory usage.
 
+# **[samplers]**
 
-## **[cleanup]**
+Configuraion on texture samplers
 
-**period** : Cleanup period is time between cleanups. Increasing this value will increase memory usage.
+### **min_lod** 
 
-**subsleep** : Time to wait after object deletion. Very high values (>1000), and very low values (<50), can negatively affect performance. Default is 250
+Minimum texture MIP level to use.
+
+**Default**: 0
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+Higher this setting, lower resolution of textures are seen on screen.
+
+Settting to high value will eleminate texture lookup to single value making things look like in cheap mobile game.
+
+# **[cleanup]**
+
+Defines behaivour of cleanup thread
+
+### **period** 
+
+Time between cleanup runs.
+
+**Default**: 10000
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+Increasing this will help to keep some objects alive for more time increasing RAM usage and reducing recreation lag and also reduce some CPU usage.
+
+Decreacing will increase CPU usage, reduce RAM usage and increase recreation lag.
+
+***
+
+### **subsleep** 
+
+Time to wait after object deletion. 
+
+**Default**: 250
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+This is the time to wait between serial object deletion to fight off batch-like deconstruction that create lots of lag.
+
+Very high values (>1000), and very low values (<50), can negatively affect performance. 
+
+Setting too high can create endless cleanup loop that will greatly reduce performance!
+
+# **[sdb]**
+
+Shader database configuration
+
+### **keep_pairs** 
+
+Keep or delete unused shader pairs
+
+**Default**: 1
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+If 1 - keep shader pairs after original shader deletion.
+
+If 0 - delete them.
+
+Keeping shader pairs helps on rare lag spike(gw2::device_uncache) but ends in increase of RAM/VRAM usage on long game runs
+Also needed for PSO precompile feature.
+
+***
+
+### **use_pso_precompile**
+
+How to use PSO precompilation
+
+**Default**: 0
+
+**Valid values**: 0-3
+
+**Comment**: 
+
+Will not work without keep_pairs=1 and use_pso_key_cache=1 or 3
+
+```
+0 - disable
+1 - allow to save shader pair pso mappings at runtime
+2 - allow to load & precompile pso for saved shader pairs at startup
+3 - both
+```
+
+PSO precompile data are saved to d912pxy/pck/pso_precompile.pck
+
+**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+
+This will increase memory usage from startup. 
+
+Keeping running game with 1 or 3 will keep increasing amount of PSO to precompile, i.e. increasing RAM/VRAM usage more and more.
+
+Suggest running 3 for some time and then setting this to 2.
+
+***
+
+### **use_pso_key_cache**
+
+How to cache PSO keys
+
+**Default**: 0
+
+**Valid values**: 0-3
+
+**Comment**: 
+
+```
+0 - disable
+1 - allow read pso key cache at startup
+2 - allow write pso key cache at runtime
+3 - allow rw
+```
+
+PSO keys are saved to d912pxy/pck/pso_cache.pck
+
+**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+
+This will increase memory usage from startup.
+
+Keeping running game with 2 or 3 will keep increasing amount of PSO keys, i.e. increasing RAM usage more and more.
+
+Suggest running 3 for some time and then setting this to 1.
+
+***
+
+### **allow_pp_suffix**
+
+Allow HLSL recompiler to use pp suffix
+
+**Default**: 1
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Helps with debugging shaders. Default is 1
 
 
-## **[samplers]**
-**min_lod** : Default is 0. Sets minimum texture MIP level to use.
-
-## **[sdb]**
-Shader database configuration (fixes some incomplete single shot renders).
-
-**keep_pairs**: If 1 - keep shader pairs after original shader deletion
-
-**use_pso_precompile**: 0 - disable, 1 - allow to save shader pair pso mappings at runtime, 2 - allow to load & precompile pso for saved shader pairs at startup, 3 - both. This will increase memory usage.
-
-**use_pso_key_cache**: 0 - disable, 1 - allow read pso key cache at startup, 2 - allow write pso key cache at runtime, 3 - allow rw. This will increase memory usage.
-
-**allow_pp_suffix**: Helps with debugging shaders. Default is 1
-
-## **[mt]**
+# **[mt]**
 
 **replay**: 1- Use mulithreaded replay; 0 - use passthru replay
 
@@ -205,11 +333,3 @@ Shader database configuration (fixes some incomplete single shot renders).
 ## **[upload]** 
 
 **tex_async**: Max length of async texture load queue. 0 to disable. Range of 5-10.
-
-## Notes
-
-TODO arrange this nicely 
-
-
-
-
