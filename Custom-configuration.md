@@ -390,7 +390,43 @@ Will help to snag some lag time from render thread .(~8-37ms spikes)
 
 ***
 
-## **[upload]** 
+# **[log]**
+
+### **p7config**
+
+P7 init string
+
+**Default**: /P7.Pool=32768 /P7.Sink=FileBin
+
+**Valid values**: http://baical.net/p7.html look for manual on init string
+
+**Comment**: 
+
+Used on debug, Release_pp, Release_d builds. 
+
+By default will save logs to p7logs dir.
+
+Cutting FileBin part will redirect log to active localhost p7 logserver.
+
+***
+
+### **perf_graph**
+
+Enable FPS vs draw calls graph saving on exit
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+0 - disable graph collection & save
+
+1 - enable it, will be saved in performance_graph.png
+
+***
+
+# **[upload]** 
 
 Upload threads configuration
 
@@ -411,6 +447,80 @@ When > 0 will keep textures on upload queue if frame is rendered before that que
 Range of 5-10 is somewhat recommended.
 
 Setting too high can create memory trashing if CPU can't keep with upload requests from game.
+
+# **[misc]**
+
+Various settings without category
+
+### ***gpu_timeout***
+
+GPU execute timeout time in ms
+
+**Default**: 5000
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+Windows DXGI can lockup system videofeed (it is 2019, welcome to the club!), so d912pxy have tracking and reset algorithm on this behaivor.
+
+This can false trigger if something like RenderDoc is capturing frame.
+
+Or this can false trigger if your GPU can't handle frame (by default if you have 0.2 FPS)
+
+Setting this too low will increace false trigger possibility, setting this too high will increase lag on fullscreen focus switch while preventing false triggers.
+
+***
+
+### ***dx_debug***
+
+Enable DX12 debug runtime
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+If 1 will load debug runtime of DX12 and DXGI allowing to record/debug various error/info messages
+
+Do not set 1 for normal usage as it will increase CPU, RAM, VRAM, GPU usage and API overhead greatly!
+
+***
+
+### ***use_dx9***
+
+Use internal DX9 proxy to record DX9 performance graph
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to performance_graph_dx9.png
+
+***
+
+# ***[query]***
+
+Defines query stub behaivour
+
+### ***occlusion***
+
+**Default**: 1
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+If 1 will return 1 on all query results
+
+If 0 will return 0 on all query results
+
+# ***[end]***
+
+Marks end of config file, do not touch this section.
 
 
 
