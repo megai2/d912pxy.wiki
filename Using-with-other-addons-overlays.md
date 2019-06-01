@@ -3,7 +3,7 @@ Currently d912pxy works with
 1. ArcDPS - DPS metric and general multitool addon http://www.deltaconnected.com/arcdps/
 2. GW2Radial - customizable radial menu overlay to select a mount, novelty item and more https://github.com/Friendly0Fire/GW2Radial
 3. ReShade - generic post-processing injector for games and video software https://reshade.me/
-4. GW2 Taco - Guild Wars 2 Tactical Overlay GW2http://www.gw2taco.com/
+4. GW2 Taco - Guild Wars 2 Tactical Overlay GW2 http://www.gw2taco.com/
 
 Follow this naming rules to make specific addons work together:
 
