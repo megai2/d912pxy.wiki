@@ -189,6 +189,8 @@ Higher this setting, lower resolution of textures are seen on screen.
 
 Settting to high value will eleminate texture lookup to single value making things look like in cheap mobile game.
 
+This also make texture lookup very cheap, lowering GPU usage.
+
 # **[cleanup]**
 
 Defines behaivour of cleanup thread
@@ -320,6 +322,66 @@ Allow HLSL recompiler to use pp suffix
 
 Helps with debugging shaders. Default is 1
 
+***
+
+### **enable_profiling** 
+
+Enables shader profiling mode to be used for draw calls
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Set 1 to write shader profiles.
+
+Shader profiles define HLSL recompilation result.
+
+Read more here: https://github.com/megai2/d912pxy/wiki/HLSL-recompilation-and-loading#shader-profiles
+
+Please note - new shader profiles are not used until shader cache is cleared.
+
+***
+
+### **force_unused_regs** 
+
+Forces HLSL recompiler to define unused registers
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 1 will define unused registers in shader IO signatures. 
+
+This can create slowdown, but also can help with some register ordering without using realtime checks.
+
+This will take effect only after shader cache cleanup.
+
+***
+
+### **allow_realtime_checks** 
+
+Defines how to handle DX9 shader binding realtime checks
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 1 will enable realtime checks making every PSO-VS-PS triplet checked for compatibility in realtime.
+
+This "checking" will generate big amount of derived HLSL code, on one side fixing some wrongly/non-clear defined shader IO signatures.
+
+On other side d912pxy will use more VRAM,RAM, disk space and more CPU time will be spend on recompilation (more load-ins).
+
+Set this to 1 if you see missing geometry on permanent (funny, but you actually don't see geometry).
+Clear shader cache fully before running with this option setted to 1.
+
+***
 
 # **[mt]**
 
