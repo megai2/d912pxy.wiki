@@ -14,7 +14,8 @@ There are several sections in that file:
 1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
 1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
 1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
-1. [**query**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#query) 
+1. [**compat**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#compat) 
+1. [**vfs**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#vfs) 
 1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
 
 # **[pooling]**
@@ -502,21 +503,101 @@ If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to perf
 
 ***
 
-# **[query]**
+# **[compat]**
 
-Defines query stub behaivour
+Various compatibility settings
 
 ### **occlusion**
 
-**Default**: 1
+Defines how occlusion query are executed.
+
+**Default**: 0
+
+**Valid values**: 0-3
+
+**Comment**: 
+
+If 1 will not execute query and return 1 on all query results
+
+If 0 will not execute query and return 0 on all query results
+
+If 2 or 3 will execute query. 
+
+Query execution will create big amount of pipeline stalls, i.e. max FPS will drop by huge amounts!
+
+Setting 3 enables buffered readback, while 2 uses unbuffered readback. 
+
+Set 2 for maximum compatibility, 3 for more performance.
+
+### **clear**
+
+Defines how render target and depth/stencil surfaces are cleared
+
+**Default**: 0
 
 **Valid values**: 0-1
 
 **Comment**: 
 
-If 1 will return 1 on all query results
+Setting 0 will perform passthru call to dx12 - low CPU overhead, probably GPU stalls
 
-If 0 will return 0 on all query results
+Setting 1 will perform draw call based emulated surface clear - more CPU overhead, less GPU stalls
+
+Try set this to 1 if you see unnatural GPU load.
+
+### **cpu_api_reduction**
+
+Manages extra CPU based graphics API calls reduction
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 0 will make some calls be passed to dx12 directly without extra checks
+
+Setting 1 will add CPU based checks prior to passing calls to dx12
+
+0 - lower CPU overhead, higher GPU overhead
+
+1 - higher CPU overhead, lower GPU overhead
+
+This option have meaning only if application API stream is bloated with reduntant calls
+
+### **batch_commit**
+
+Defines what type of draw call submission will be used
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 0 will use default pass-thru like submission
+
+Setting 1 will use more CPU hungry state-checking submission
+
+Use 1 if you see instancing overdraw / wrong geometry
+
+### **omrt_viewport_reset**
+
+Enables additional viewport reset on render target switch
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 0 will not perform viewport reset on render target switch
+
+Setting 1 will perform that reset
+
+Viewport reset on render target switch is default DX9 behaivour, 
+
+but some applications always set viewport on render target switch by their own code.
 
 # ***[end]***
 
