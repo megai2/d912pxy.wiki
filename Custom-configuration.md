@@ -529,6 +529,8 @@ Setting 3 enables buffered readback, while 2 uses unbuffered readback.
 
 Set 2 for maximum compatibility, 3 for more performance.
 
+***
+
 ### **clear**
 
 Defines how render target and depth/stencil surfaces are cleared
@@ -544,6 +546,8 @@ Setting 0 will perform passthru call to dx12 - low CPU overhead, probably GPU st
 Setting 1 will perform draw call based emulated surface clear - more CPU overhead, less GPU stalls
 
 Try set this to 1 if you see unnatural GPU load.
+
+***
 
 ### **cpu_api_reduction**
 
@@ -565,6 +569,8 @@ Setting 1 will add CPU based checks prior to passing calls to dx12
 
 This option have meaning only if application API stream is bloated with reduntant calls
 
+***
+
 ### **batch_commit**
 
 Defines what type of draw call submission will be used
@@ -580,6 +586,8 @@ Setting 0 will use default pass-thru like submission
 Setting 1 will use more CPU hungry state-checking submission
 
 Use 1 if you see instancing overdraw / wrong geometry
+
+***
 
 ### **omrt_viewport_reset**
 
@@ -598,6 +606,8 @@ Setting 1 will perform that reset
 Viewport reset on render target switch is default DX9 behaivour, 
 
 but some applications always set viewport on render target switch by their own code.
+
+***
 
 # ***[end]***
 
