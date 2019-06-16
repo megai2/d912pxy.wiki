@@ -489,6 +489,53 @@ Enable FPS vs draw calls graph saving on exit
 
 ***
 
+### **dbg_mem_mgr_save_new_caller**
+
+Allow memory manager to save operator new callers
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Debug build only high overhead setting, use for memory problems troubleshooting.
+
+***
+
+### **enable_veh**
+
+Defines vectored exception handler usage
+
+**Default**: 1
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Set to 0 if you want to supress debug/crash messages output to crash.txt
+
+As write to crash.txt is unbuffered this will help with performance if you see many messages in crash.txt.
+
+Do not report crashes with this option set to 0!
+
+***
+
+### **load_rdoc**
+
+Allows d912pxy to load RenderDoc
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 1 will make d912pxy try to load renderdoc.dll on startup.
+Use this for debug purposes.
+
+***
+
 # **[upload]** 
 
 Upload threads configuration
@@ -562,6 +609,18 @@ Use internal DX9 proxy to record DX9 performance graph
 **Comment**: 
 
 If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to performance_graph_dx9.png
+
+***
+
+### **draw_up_buffer_length**
+
+Defines length of draw up call underlying buffer length
+
+**Default**: FFFF
+
+**Valid values**: FFFF to 256 MB
+
+Set this higher if draw up buffer is overflowed
 
 ***
 
@@ -668,6 +727,50 @@ Setting 1 will perform that reset
 Viewport reset on render target switch is default DX9 behaivour, 
 
 but some applications always set viewport on render target switch by their own code.
+
+***
+
+# ***[vfs]***
+
+### **root**
+
+Defines vfs root path
+
+**Default**: ./d912pxy/pck
+
+**Valid values**: any valid path
+
+**Comment**: 
+
+Change it if you want to keep pck files somewhere else or to load them from other path.
+
+***
+
+### **memcache_mask**
+
+**Default**: 6F
+
+**Valid values**: any hex value
+
+**Comment**: 
+
+Mask to define which pck files should be memcached on startup
+
+Bits to pck list:
+
+0x1 - shader_cso
+
+0x2 - shader_profiles
+
+0x4 - pso_cache
+
+0x8 - pso_precompile
+
+0x10 - shader_sources
+
+0x20 - derived_cso_vs
+
+0x40 - derived_cso_ps
 
 ***
 
