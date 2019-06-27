@@ -25,6 +25,10 @@ Set config value enable_profiling=0
 
 Delete all but shader_profiles.pck pck files in d912pxy/pck/ 
 
+Run game and look how it works. 
+
+If there is no crashes set enable_veh=0 in config file
+
 Run game and hope it works fine!
 
 One quick note: GPU usage will be much *bigger* if you have shadow range gfx setting more than 1
