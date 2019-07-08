@@ -19,7 +19,9 @@ enable_profiling=1
 
 Delete all pck files in d912pxy/pck/
 
-Run game for a period of time to generate shader profiles
+Run game for a period of time to generate shader profiles or skip this step and take pck files from https://github.com/megai2/d912pxy/tree/bns-draft/bin/d912pxy/pck
+
+Note on profiling: You don't need to wait for whole scene/effects to load, just visit locations / spam skills once.
 
 Set config value enable_profiling=0
 
@@ -27,7 +29,7 @@ Delete all but shader_profiles.pck pck files in d912pxy/pck/
 
 Run game and look how it works. 
 
-If there is no crashes set enable_veh=0 in config file
+If there is no crashes set enable_veh=0 in config file (this is **very important** for performance!)
 
 Run game and hope it works fine!
 
