@@ -22,6 +22,7 @@ Performance results are dependant on your hardware.
 
 # Installing
 
+0. If you installing for Blade and Soul -> read this https://github.com/megai2/d912pxy/wiki/Installing-for-Blade-&-Soul
 1. Disable all overlay software. [Compatible overlays](https://github.com/megai2/d912pxy/issues/38)
 2. Delete all incompatible mods and mod files from the game's bin64 folder. Alternatively delete the entire bin64 folder and it will be recreated the next time you launch the game.
 3. Recommended: Select Windowed/Windowed fullscreen resolution in game graphics settings.
