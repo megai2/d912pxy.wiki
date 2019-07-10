@@ -2,7 +2,7 @@
 # Requirements
 
 **Minimal**:
-1. Windows 10 ([about wine](https://github.com/megai2/d912pxy/issues/25))
+1. Windows 10 
 2. DirectX 12 capable GPU with at least feature level 11_0 support and shader model 5.1 support
 3. 1GB VRAM
 4. 6GB system RAM
