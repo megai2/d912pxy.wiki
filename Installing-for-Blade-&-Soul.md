@@ -1,3 +1,5 @@
+Remove any other old d912pxy folder
+
 Unpack d912pxy folder next to 64-bit Client.exe
 
 Install via installer to root folder or copy d912pxy/dll/release/d3d9.dll next to Client.exe
