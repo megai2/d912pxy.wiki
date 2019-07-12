@@ -16,7 +16,8 @@
 
   Next, if you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
   
-  Then, if you are still here, post your issue [here](https://github.com/megai2/d912pxy/issues/13) with 
+  Then, if you are still here, make sure that config option enable_veh is set to 1, try to reproduce your problem and
+it [here](https://github.com/megai2/d912pxy/issues/13) with 
   
     1. Log file form P7logs or d912pxy/log.txt
     2. Crash.dmp and d912pxy/crash.txt if you have it (d912pxy_crash.txt contains your Windows 'UserName', consider finding/replacing it prior to upload)
