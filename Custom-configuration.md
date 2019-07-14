@@ -473,6 +473,24 @@ Also helps to parallelize load on low single core CPUs.
 
 ***
 
+### **items_per_batch**
+
+Amount of replay items per draw call
+
+**Default**: 100
+
+**Valid values**: from ~10 to how much your RAM can handle
+
+**Comment**: 
+
+Amount of replay commands allocated per 1 draw call.
+
+If set lower than average replay commands needed for game, expect crashes.
+
+If set higher expect more RAM used flat.
+
+***
+
 # **[mt]**
 
 Various multithreading related features configuration
