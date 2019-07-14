@@ -408,6 +408,8 @@ Bit 4 - if set will prevent RSQ opcode returning INF in PS
 Bit 5 - if set will ignore pixels with NaN color
 ```
 
+This will take effect only after shader cache cleanup.
+
 ***
 
 ### **srgb_alphatest_flag** 
@@ -428,6 +430,8 @@ Bit 1 - if set will force add sRGB read check on all texture lookups
 Bit 2 - if set will force add alphatest check on all PS
 Bit 3 - if set will allow to read sRGB write state on sRGB write pass
 ```
+
+This will take effect only after shader cache cleanup.
 
 ***
 
