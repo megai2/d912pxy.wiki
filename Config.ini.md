@@ -1,1 +1,0 @@
-Moved here -> https://github.com/megai2/d912pxy/wiki/Custom-configuration
