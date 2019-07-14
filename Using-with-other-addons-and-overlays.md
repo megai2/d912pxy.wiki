@@ -13,6 +13,6 @@ Follow this naming rules to make specific addons work together:
 
     If you use ArcDPS but not GW2Radial, install d912pxy as d3d9_chainload.dll
 
-    If you use ArcDPS and GW2Radial, install GW2Radial as d3d9_chainload.dll
+    If you use ArcDPS and GW2Radial, install ArcDPS as d3d9.dll, GW2Radial as d3d9_chainload.dll, and d912pxy as d912pxy.dll
 
 
