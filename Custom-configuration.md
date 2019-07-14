@@ -42,30 +42,13 @@ Setting this to 0 will increase RAM and VRAM commitement.
 
 ***
 
-### **upload_limits** 
+### **upload_limit** 
 
-Pooling limits for upload objects. 
+Amount of memory in megabytes that upload pool will not unload
 
-**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
+**Default**: 128
 
-**Valid values**: 
-
-String formatted as:
-```0xXXXX YYYY .... LZW```
-
-where
-
-XXXX - amount of objects in hex with memory category 0 that will persist after deletion
-
-YYYY - same as XXXX but for memory category 1, etc
-
-memory category 0 - 65kb sized objects
-
-memory category 1 - 65kb*2 sized objects, etc.
-
-Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
-
-W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
+**Valid values**: 0 - 2xVRAM
 
 **Comment**: 
 
@@ -73,7 +56,7 @@ Upload objects are created for every CPU to GPU memory transfers.
 
 DX12 object creation and memory allocation is slow thing, that is why d912pxy tries to keep objects in memory for some period of time.
 
-Default configuration will never keep objects in memory for whole run, instead it will collect them on GC thread for removal after some period.
+Default configuration will never keep many objects in memory for whole run, instead it will collect them on GC thread for removal after some period.
 
 Changing this config line you can force some objects to persist thru whole game run, ultimately cutting object creation/memory allocation and object deletion/memory deallocation times.
 
@@ -81,38 +64,40 @@ Giving fact that gw2 creates, deletes many many objects and also uploads big amo
 
 Increasing peristent objects amounts will increase RAM and VRAM usage!
 
-Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
+Please note, there is no memory limit checking inside of d912pxy, so setting this too high can create unwanted memory swapping!
 
 ***
+### **vstream_alloc_step** 
 
-### **vstream_limits** 
+Size of memory region in megabytes allocated for vertex stream objects to feed from.
 
-Pooling limits for vstream objects
+**Default**: 16
 
-**Default**: 0x0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 L00
-
-**Valid values**: 
-
-String formatted as:
-```0xXXXX YYYY .... LZW```
-
-where
-
-XXXX - amount of objects in hex with memory category 0 that will persist after deletion
-
-YYYY - same as XXXX but for memory category 1, etc
-
-memory category 0 - 65kb sized objects
-
-memory category 1 - 65kb*2 sized objects, etc.
-
-Z - pool warm up, if 1, will create objects in every memory category, according to perisistency config, on startup instead of on API demand.
-
-W - overflow object deletion config, if 1, will remove non persistent objects instantly on post-frame cleanup, otherwise collect objects in delayed cleanup thread.
+**Valid values**: 0-1024. 
 
 **Comment**: 
 
-Almost the same option as "upload_limits" but for vstream objects.
+Use default or config according to your hardware. 
+
+If you experience small hitches, try lowering this value. 
+
+Very high values (>256) can negatively affect performance.
+
+Setting this to 0 will increase RAM and VRAM commitement.
+
+***
+
+### **vstream_limit** 
+
+Amount of memory in megabytes that vstream pool will not unload
+
+**Default**: 256
+
+**Valid values**: 0 - VRAM
+
+**Comment**: 
+
+Almost the same option as "upload_limit" but for vstream objects.
 
 vstream objects are index buffers and vertex buffers.
 
@@ -170,6 +155,24 @@ Time in ms object holded in memory before deletion.
 
 Increasing this will keep objects in memory for longer periods after deletion, increasing memory usage but lowering object recreation lag
 Decreasing this will increase object recreation lag and reduce memory usage.
+
+***
+
+### **host_va_reserve** 
+
+Amount of virtual address space reserved for vstream/surface CPU side copy in 2^X bytes
+
+**Default**: 37
+
+**Valid values**: 35-63
+
+**Comment**:
+
+Every vstream and surface object(texture) will take memory from that reserved virtual address space.
+
+Change this if you encounter out of memory crashes related to VA tables, while having unused RAM space.
+
+***
 
 # **[samplers]**
 
@@ -383,9 +386,49 @@ Clear shader cache fully before running with this option setted to 1.
 
 ***
 
-# **[mt]**
+### **nan_guard_flag** 
 
-Various multithreading related features configuration
+Defines how to handle DX9 NaN behaivour
+
+**Default**: 41
+
+**Valid values**: 0-63
+
+**Comment**: 
+
+This is bitfield defining a number of flags for HLSL recompiler.
+
+Bit 0 - if set will prevent RCP opcode returning INF in VS
+Bit 1 - if set will prevent RSQ opcode returning INF in VS
+Bit 2 - if set will cull vertexes with NaN position
+Bit 3 - if set will prevent RCP opcode returning INF in PS
+Bit 4 - if set will prevent RSQ opcode returning INF in PS
+Bit 5 - if set will ignore pixels with NaN color
+
+***
+
+### **srgb_alphatest_flag** 
+
+Defines how to handle DX9 alphatest and sRGB write/read states
+
+**Default**: 0
+
+**Valid values**: 0-15
+
+**Comment**: 
+
+This is bitfield defining a number of flags for HLSL recompiler.
+
+Bit 0 - if set will force add sRGB write check on all PS
+Bit 1 - if set will force add sRGB read check on all texture lookups
+Bit 2 - if set will force add alphatest check on all PS
+Bit 3 - if set will allow to read sRGB write state on sRGB write pass
+
+***
+
+# **[replay]**
+
+Replay feature configuration
 
 ### **replay**
 
@@ -399,7 +442,7 @@ Replay mt behaivour config
 
 1 - Use mulithreaded replay
 
-0 - use passthru replay
+0 - use passthru replay (currently not working, can be enabled only in compile time)
 
 Setting 0 will reduce RAM and CPU usage but increase overall API overhead on render thread.
 
@@ -420,6 +463,10 @@ Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx s
 Also helps to parallelize load on low single core CPUs.
 
 ***
+
+# **[mt]**
+
+Various multithreading related features configuration
 
 ### **vstream_ctor**
 
@@ -645,10 +692,6 @@ If 0 will not execute query and return 0 on all query results
 If 2 or 3 will execute query. 
 
 Query execution will create big amount of pipeline stalls, i.e. max FPS will drop by huge amounts!
-
-Setting 3 enables buffered readback, while 2 uses unbuffered readback. 
-
-Set 2 for maximum compatibility, 3 for more performance.
 
 ***
 
