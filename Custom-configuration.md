@@ -399,12 +399,14 @@ Defines how to handle DX9 NaN behaivour
 
 This is bitfield defining a number of flags for HLSL recompiler.
 
+```
 Bit 0 - if set will prevent RCP opcode returning INF in VS
 Bit 1 - if set will prevent RSQ opcode returning INF in VS
 Bit 2 - if set will cull vertexes with NaN position
 Bit 3 - if set will prevent RCP opcode returning INF in PS
 Bit 4 - if set will prevent RSQ opcode returning INF in PS
 Bit 5 - if set will ignore pixels with NaN color
+```
 
 ***
 
@@ -420,10 +422,12 @@ Defines how to handle DX9 alphatest and sRGB write/read states
 
 This is bitfield defining a number of flags for HLSL recompiler.
 
+```
 Bit 0 - if set will force add sRGB write check on all PS
 Bit 1 - if set will force add sRGB read check on all texture lookups
 Bit 2 - if set will force add alphatest check on all PS
 Bit 3 - if set will allow to read sRGB write state on sRGB write pass
+```
 
 ***
 
