@@ -10,6 +10,7 @@ There are several sections in that file:
 1. [**samplers**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#samplers) 
 1. [**cleanup**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#cleanup) 
 1. [**sdb**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#sdb) 
+1. [**replay**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#replay) 
 1. [**mt**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#mt) 
 1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
 1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
