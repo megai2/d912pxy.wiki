@@ -7,7 +7,7 @@ Currently d912pxy works with
 
 Follow this naming rules to make specific addons work together:
 
-    ReShade should be installed as dxgi.dll
+    ReShade should be installed as dxgi.dll (probably you need to put it next to Gw2-64.exe)
 
     If you use GW2Radial install d912pxy as d912pxy.dll
 
