@@ -154,7 +154,7 @@ Time in ms an object is held in memory before deletion.
 
 **Comment**:
 
-Increasing this will keep objects in memory for longer periods after despawn, increasing memory usage but lowering object recreation lag.
+Increasing this will keep objects in memory for longer periods after moment they put in GC queue, increasing memory usage but lowering object recreation lag.
 Decreasing this will increase object recreation lag and reduce memory usage.
 
 ***
@@ -171,7 +171,7 @@ Amount of virtual address space reserved for vstream/surface CPU side copy in 2^
 
 Every vstream and surface object(texture) will take memory from that reserved virtual address space.
 
-Change this if you encounter "ran out of memory" crashes related to VA tables, while there was still unused RAM.
+Change this if you encounter "out of memory" crashes related to VA tables, while there was still unused RAM.
 
 ***
 
@@ -209,7 +209,7 @@ Time between cleanup runs.
 
 **Comment**: 
 
-Increasing this will help to keep some objects spawned in for more time increasing RAM usage, reducing recreation lag and also reducing CPU usage.
+Increasing this will help to keep some objects in GC queue for more time increasing RAM usage, reducing recreation lag and also reducing CPU usage.
 
 Decreasing will increase CPU usage and reduce RAM usage but increase recreation lag.
 
@@ -225,7 +225,7 @@ Time to wait after object deletion.
 
 **Comment**: 
 
-This is the time to wait between a series of object deletions to fight off batch-like deconstruction that create lots of lag.
+This is the time to wait between object deletions to fight off batch-like deconstruction that create lots of lag.
 
 Very high values (>1000), and very low values (<50), can negatively affect performance. 
 
@@ -279,7 +279,7 @@ PSO precompile data are saved to "d912pxy/pck/pso_precompile.pck"
 
 This will increase memory usage from startup. 
 
-Continuously running the game the value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep using increasing amounts of RAM/VRAM).
+Continuously running the game with this value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM).
 
 It's suggested running 3 for some time and then setting this to 2.
 
@@ -308,7 +308,7 @@ PSO keys are saved to "d912pxy/pck/pso_cache.pck"
 
 This will increase memory usage from startup.
 
-Continuously running the game the value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep using increasing amounts of RAM/VRAM).
+Continuously running the game with this value set to 2 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM).
 
 It's suggested running 3 for some time and then setting this to 1.
 
@@ -589,7 +589,7 @@ Defines vectored exception handler usage
 
 Set to 0 if you want to supress debug/crash messages output to crash.txt
 
-As write to crash.txt is unbuffered srtting this to 0 will help with preformance if there are many messages in crash.txt.
+As write to crash.txt is unbuffered setting this to 0 will help with preformance if there are many messages in crash.txt.
 
 Do not report crashes with this option set to 0!
 
@@ -646,13 +646,13 @@ GPU execute timeout time in ms
 
 **Comment**: 
 
-Windows DXGI can lock up the system's videofeed (it is 2019, welcome to the club!), so d912pxy tracks and resets the algorithm of this behaivor.
+Windows DXGI can lock up the system's videofeed (it is 2019, welcome to the club!), so d912pxy tracks and resets locked thread.
 
 This lockup can occur if something like RenderDoc is capturing a frame.
 
 Or this can false trigger if your GPU can't handle the frame (By default this occurs if you have 0.2 FPS or lower)
 
-Setting this too low will increace the possibility of the lockup falsely triggering, setting this too high will increase the delay on fullscreen focus switch while preventing false triggers.
+Setting this too low will increace the possibility of false triggered thread reset, setting this too high will increase the delay on fullscreen focus switch while preventing false triggers.
 
 ***
 
@@ -682,7 +682,7 @@ Use internal DX9 proxy to record DX9 performance graph
 
 **Comment**: 
 
-If set to 1 will run in dx9 mode and record save a "FPS vs Draw Calls" graph to performance_graph_dx9.png
+If set to 1 will run in dx9 mode and record an "FPS vs Draw Calls" graph to d912pxy/dx9_perf_graph.html
 
 ***
 
