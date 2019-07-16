@@ -1,8 +1,8 @@
-You can custom configure d912pxy by editing d912pxy/config.ini file after first d912pxy run.
+You can custom configure d912pxy by editing the "(...)/d912pxy/config.ini" file after the first time d912pxy is run.
 
 A default config file will be recreated should no config file be found.
 
-Currently missing config entries **will not** be auto-added. Recommend you move your current config and let a new config be created. Then go in and adjust back to your liking.
+Currently missing config entries **will not** be auto-added. It is recommended you move your current config and let a new config be created. Then go in and adjust back to your liking.
 
 There are several sections in that file:
 
@@ -33,7 +33,7 @@ Size of memory region in megabytes allocated for upload objects to feed from.
 
 **Comment**: 
 
-Use default or config according to your hardware. 
+Use default or configure according to your hardware. 
 
 If you experience small hitches, try lowering this value. 
 
@@ -45,7 +45,7 @@ Setting this to 0 will increase RAM and VRAM commitement.
 
 ### **upload_limit** 
 
-Amount of memory in megabytes that upload pool will not unload
+Amount of memory in megabytes that the upload pool will not unload
 
 **Default**: 128
 
@@ -55,17 +55,17 @@ Amount of memory in megabytes that upload pool will not unload
 
 Upload objects are created for every CPU to GPU memory transfers.
 
-DX12 object creation and memory allocation is slow thing, that is why d912pxy tries to keep objects in memory for some period of time.
+DX12 object creation and memory allocation is slow, that is why d912pxy tries to keep objects in memory for some period of time.
 
-Default configuration will never keep many objects in memory for whole run, instead it will collect them on GC thread for removal after some period.
+Default configuration will never keep many objects in memory for whole run. Instead it will collect them on a GC thread for removal after some time.
 
-Changing this config line you can force some objects to persist thru whole game run, ultimately cutting object creation/memory allocation and object deletion/memory deallocation times.
+Changing this config line you can force some objects to persist throughout the whole session, ultimately cutting object creation/memory allocation and object deletion/memory deallocation times.
 
-Giving fact that gw2 creates, deletes many many objects and also uploads big amount of data to gpu in realtime, this setting can be very impactfull on camera pan / dynamic object scenes.
+Given the fact that gw2 creates, deletes many objects and uploads big amounts of data to gpu in realtime, this setting can be very impactful on camera pan / dynamic object scenes.
 
-Increasing peristent objects amounts will increase RAM and VRAM usage!
+Increasing peristent object amounts will increase RAM and VRAM usage!
 
-Please note, there is no memory limit checking inside of d912pxy, so setting this too high can create unwanted memory swapping!
+Please note, there is no memory limit checking inside of d912pxy, setting this too high can create unwanted memory swapping!
 
 ***
 ### **vstream_alloc_step** 
@@ -90,7 +90,7 @@ Setting this to 0 will increase RAM and VRAM commitement.
 
 ### **vstream_limit** 
 
-Amount of memory in megabytes that vstream pool will not unload
+Amount of memory in megabytes that the vstream pool will not unload
 
 **Default**: 256
 
@@ -102,13 +102,13 @@ Almost the same option as "upload_limit" but for vstream objects.
 
 vstream objects are index buffers and vertex buffers.
 
-While gw2 uses some buffer caching, this is not 100% working approach as many of that buffers are destroyed/created on interframe.
+While gw2 uses some buffer caching, this is not an optimal approach as many of those buffers are destroyed/created on interframe.
 
 Increasing persistency limit on this objects will help on camera pan and heavy dynamic scenes.
 
 Increasing peristent objects amounts will increase RAM and VRAM usage!
 
-Please note, there is no memory limit checking inside of d912pxy, so setting this setting to high can create unwanted memory swapping!
+Please note, there is no memory limit checking inside of d912pxy, setting this setting to high can create unwanted memory swapping!
 
 ***
 
@@ -128,17 +128,17 @@ XXXX - amount of presistent objects for every width-height-format-mipLevels-rt/d
 
 **Comment**: 
 
-This option works in same manner as other limits, but have a little difference.
+This option works in same manner as other limits, but has a slight difference.
 
-Game are using many surfaces with different width, height, format, mip levels and even types.
+Games use many surfaces with different width, height, format, mip levels and even types.
 
-This creates big amount of unique groups that can't be that easy categorized to make config string.
+This creates big amounts of unique groups that can't be easily categorized to make a config string.
 
 Instead of per group config, this config is global for all surface pooling groups!
 
-Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this config option 
+Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this config option: 
 
-**WILL GREATLY INCREASE VRAM AND RAM USAGE WHILE ULTIMATELY REDUCING FRAME STUTTER & LAG** 
+**WILL GREATLY INCREASE VRAM AND RAM USAGE WHILE ULTIMATELY REDUCING FRAME STUTTER & LAG**
 
 **DO NOT TOUCH THIS IF YOU HAVE LESS THEN 16 GB RAM / 4-8 GB VRAM**
 
@@ -146,7 +146,7 @@ Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this con
 
 ### **lifetime** 
 
-Time in ms object holded in memory before deletion.
+Time in ms an object is held in memory before deletion.
 
 **Default**: 10000
 
@@ -154,7 +154,7 @@ Time in ms object holded in memory before deletion.
 
 **Comment**:
 
-Increasing this will keep objects in memory for longer periods after deletion, increasing memory usage but lowering object recreation lag
+Increasing this will keep objects in memory for longer periods after despawn, increasing memory usage but lowering object recreation lag.
 Decreasing this will increase object recreation lag and reduce memory usage.
 
 ***
@@ -171,7 +171,7 @@ Amount of virtual address space reserved for vstream/surface CPU side copy in 2^
 
 Every vstream and surface object(texture) will take memory from that reserved virtual address space.
 
-Change this if you encounter out of memory crashes related to VA tables, while having unused RAM space.
+Change this if you encounter "ran out of memory" crashes related to VA tables, while there was still unused RAM.
 
 ***
 
@@ -189,15 +189,15 @@ Minimum texture MIP level to use.
 
 **Comment**: 
 
-Higher this setting, lower resolution of textures are seen on screen.
+The higher this setting, the lower the resolution of textures seen on screen.
 
-Settting to high value will eleminate texture lookup to single value making things look like in cheap mobile game.
+Settting this to a high value will reduce texture lookup to a single value making things look a lot blurrier (like a cheap mobile game.)
 
-This also make texture lookup very cheap, lowering GPU usage.
+This will also make texture lookup less resource heavy, lowering GPU usage.
 
 # **[cleanup]**
 
-Defines behaivour of cleanup thread
+Defines behaivour of the cleanup thread
 
 ### **period** 
 
@@ -209,9 +209,9 @@ Time between cleanup runs.
 
 **Comment**: 
 
-Increasing this will help to keep some objects alive for more time increasing RAM usage and reducing recreation lag and also reduce some CPU usage.
+Increasing this will help to keep some objects spawned in for more time increasing RAM usage, reducing recreation lag and also reducing CPU usage.
 
-Decreacing will increase CPU usage, reduce RAM usage and increase recreation lag.
+Decreasing will increase CPU usage and reduce RAM usage but increase recreation lag.
 
 ***
 
@@ -225,11 +225,11 @@ Time to wait after object deletion.
 
 **Comment**: 
 
-This is the time to wait between serial object deletion to fight off batch-like deconstruction that create lots of lag.
+This is the time to wait between a series of object deletions to fight off batch-like deconstruction that create lots of lag.
 
 Very high values (>1000), and very low values (<50), can negatively affect performance. 
 
-Setting too high can create endless cleanup loop that will greatly reduce performance!
+Setting too high can create an endless cleanup loop that will greatly reduce performance!
 
 # **[sdb]**
 
@@ -245,12 +245,12 @@ Keep or delete unused shader pairs
 
 **Comment**: 
 
-If 1 - keep shader pairs after original shader deletion.
+If 1 - keeps shader pairs after original shader deletion.
 
-If 0 - delete them.
+If 0 - Immediately deletes them.
 
-Keeping shader pairs helps on rare lag spike(gw2::device_uncache) but ends in increase of RAM/VRAM usage on long game runs
-Also needed for PSO precompile feature.
+Keeping shader pairs helps the rare occurance of (gw2::device_uncache) which causes lag, but increases RAM/VRAM usage on long game sessions.
+Also needed for the PSO precompile feature.
 
 ***
 
@@ -268,20 +268,20 @@ Will not work without keep_pairs=1 and use_pso_key_cache=1 or 3
 
 ```
 0 - disable
-1 - allow to save shader pair pso mappings at runtime
-2 - allow to load & precompile pso for saved shader pairs at startup
+1 - allows to save shader pair pso mappings at runtime
+2 - allows to load & precompile pso for saved shader pairs at startup
 3 - both
 ```
 
-PSO precompile data are saved to d912pxy/pck/pso_precompile.pck
+PSO precompile data are saved to "d912pxy/pck/pso_precompile.pck"
 
-**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+**"pso_precompile.pck" data is dependent on "pso_cache.pck" data, do not replace/change "pso_cache.pck" if you generated "pso_precompile.pck", delete both if needed**
 
 This will increase memory usage from startup. 
 
-Keeping running game with 1 or 3 will keep increasing amount of PSO to precompile, i.e. increasing RAM/VRAM usage more and more.
+Continuously running the game the value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep using increasing amounts of RAM/VRAM).
 
-Suggest running 3 for some time and then setting this to 2.
+It's suggested running 3 for some time and then setting this to 2.
 
 ***
 
@@ -297,20 +297,20 @@ How to cache PSO keys
 
 ```
 0 - disable
-1 - allow read pso key cache at startup
-2 - allow write pso key cache at runtime
-3 - allow rw
+1 - allows pso key cache to be read at startup
+2 - allows pso key cache to be written to at runtime
+3 - allows pso key cache to be both read and written to
 ```
 
-PSO keys are saved to d912pxy/pck/pso_cache.pck
+PSO keys are saved to "d912pxy/pck/pso_cache.pck"
 
-**pso_precompile.pck data are dependent on pso_cache.pck data, do not replace/change pso_cache.pck if you generated pso_precompile.pck, delete both if you need it**
+**"pso_precompile.pck" data is dependent on "pso_cache.pck" data, do not replace/change "pso_cache.pck" if you generated "pso_precompile.pck", delete both if needed**
 
 This will increase memory usage from startup.
 
-Keeping running game with 2 or 3 will keep increasing amount of PSO keys, i.e. increasing RAM usage more and more.
+Continuously running the game the value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep using increasing amounts of RAM/VRAM).
 
-Suggest running 3 for some time and then setting this to 1.
+It's suggested running 3 for some time and then setting this to 1.
 
 ***
 
@@ -358,11 +358,11 @@ Forces HLSL recompiler to define unused registers
 
 **Comment**: 
 
-Setting 1 will define unused registers in shader IO signatures. 
+Setting 1 will define unused registers in the shader's IO signatures. 
 
 This can create slowdown, but also can help with some register ordering without using realtime checks.
 
-This will take effect only after shader cache cleanup.
+This will only take effect after shader cache cleanup.
 
 ***
 
@@ -378,12 +378,12 @@ Defines how to handle DX9 shader binding realtime checks
 
 Setting 1 will enable realtime checks making every PSO-VS-PS triplet checked for compatibility in realtime.
 
-This "checking" will generate big amount of derived HLSL code, on one side fixing some wrongly/non-clear defined shader IO signatures.
+This "checking" will generate a big amount of derived HLSL code. 
 
-On other side d912pxy will use more VRAM,RAM, disk space and more CPU time will be spend on recompilation (more load-ins).
+On one side it fixes some wrongly/non-clear defined shader IO signatures, on other side d912pxy will use more VRAM,RAM, disk space and more CPU time will be spend on recompilation (more load-ins).
 
-Set this to 1 if you see missing geometry on permanent (funny, but you actually don't see geometry).
-Clear shader cache fully before running with this option setted to 1.
+Set this to 1 if there's permanently missing geometry (funny, but you actually don't see geometry).
+Clear the shader cache completely before setting this option to 1.
 
 ***
 
@@ -397,7 +397,7 @@ Defines how to handle DX9 NaN behaivour
 
 **Comment**: 
 
-This is bitfield defining a number of flags for HLSL recompiler.
+This is a bit field defining a number of flags for HLSL recompiler.
 
 ```
 Bit 0 - if set will prevent RCP opcode returning INF in VS
@@ -408,7 +408,7 @@ Bit 4 - if set will prevent RSQ opcode returning INF in PS
 Bit 5 - if set will ignore pixels with NaN color
 ```
 
-This will take effect only after shader cache cleanup.
+This will only take effect after shader cache cleanup.
 
 ***
 
@@ -422,7 +422,7 @@ Defines how to handle DX9 alphatest and sRGB write/read states
 
 **Comment**: 
 
-This is bitfield defining a number of flags for HLSL recompiler.
+This is a bit field defining a number of flags for HLSL recompiler.
 
 ```
 Bit 0 - if set will force add sRGB write check on all PS
@@ -431,7 +431,7 @@ Bit 2 - if set will force add alphatest check on all PS
 Bit 3 - if set will allow to read sRGB write state on sRGB write pass
 ```
 
-This will take effect only after shader cache cleanup.
+This will only take effect after shader cache cleanup.
 
 ***
 
@@ -449,7 +449,7 @@ Replay mt behaivour config
 
 **Comment**: 
 
-1 - Use mulithreaded replay
+1 - use mulithreaded replay
 
 0 - use passthru replay (currently not working, can be enabled only in compile time)
 
@@ -468,7 +468,7 @@ Amount of replay threads
 **Comment**: 
 
 Amount of threads used to perform replay operations, 4 is max.
-Mostly helps to increase max FPS on small draw call amounts per frame.(low gfx settings)
+Mostly helps to increase max FPS on small draw call amounts per frame.(Low graphics effects settings)
 Also helps to parallelize load on low single core CPUs.
 
 ***
@@ -485,9 +485,9 @@ Amount of replay items per draw call
 
 Amount of replay commands allocated per 1 draw call.
 
-If set lower than average replay commands needed for game, expect crashes.
+If set lower than the average replay commands needed for game, expect crashes.
 
-If set higher expect more RAM used flat.
+If set higher expect more base usage of RAM.
 
 ***
 
@@ -589,7 +589,7 @@ Defines vectored exception handler usage
 
 Set to 0 if you want to supress debug/crash messages output to crash.txt
 
-As write to crash.txt is unbuffered this will help with performance if you see many messages in crash.txt.
+As write to crash.txt is unbuffered srtting this to 0 will help with preformance if there are many messages in crash.txt.
 
 Do not report crashes with this option set to 0!
 
@@ -605,7 +605,7 @@ Allows d912pxy to load RenderDoc
 
 **Comment**: 
 
-Setting 1 will make d912pxy try to load renderdoc.dll on startup.
+Setting to 1 will make d912pxy try to load renderdoc.dll on startup.
 Use this for debug purposes.
 
 ***
@@ -626,15 +626,15 @@ Async texture upload queue
 
 Max length of async texture load queue. 0 to disable. 
 
-When > 0 will keep textures on upload queue if frame is rendered before that queue is empty.
+When >0 it will keep textures on the upload queue if frame is rendered before that queue is empty.
 
-Range of 5-10 is somewhat recommended.
+Range of 5-10 is recommended.
 
-Setting too high can create memory trashing if CPU can't keep with upload requests from game.
+Setting this to a value that's too high can create memory trashing if CPU can't keep with upload requests from game.
 
 # **[misc]**
 
-Various settings without category
+Various settings without categories
 
 ### **gpu_timeout**
 
@@ -646,13 +646,13 @@ GPU execute timeout time in ms
 
 **Comment**: 
 
-Windows DXGI can lockup system videofeed (it is 2019, welcome to the club!), so d912pxy have tracking and reset algorithm on this behaivor.
+Windows DXGI can lock up the system's videofeed (it is 2019, welcome to the club!), so d912pxy tracks and resets the algorithm of this behaivor.
 
-This can false trigger if something like RenderDoc is capturing frame.
+This lockup can occur if something like RenderDoc is capturing a frame.
 
-Or this can false trigger if your GPU can't handle frame (by default if you have 0.2 FPS)
+Or this can false trigger if your GPU can't handle the frame (By default this occurs if you have 0.2 FPS or lower)
 
-Setting this too low will increace false trigger possibility, setting this too high will increase lag on fullscreen focus switch while preventing false triggers.
+Setting this too low will increace the possibility of the lockup falsely triggering, setting this too high will increase the delay on fullscreen focus switch while preventing false triggers.
 
 ***
 
@@ -666,9 +666,9 @@ Enable DX12 debug runtime
 
 **Comment**: 
 
-If 1 will load debug runtime of DX12 and DXGI allowing to record/debug various error/info messages
+If 1 it will load the debug runtime of DX12 and DXGI allowing you to record/debug various error/info messages
 
-Do not set 1 for normal usage as it will increase CPU, RAM, VRAM, GPU usage and API overhead greatly!
+Do not set to 1 for normal usage as it will greatly increase CPU, RAM, VRAM, GPU usage and API overhead!
 
 ***
 
@@ -682,7 +682,7 @@ Use internal DX9 proxy to record DX9 performance graph
 
 **Comment**: 
 
-If 1 will run in dx9 mode but record FPS vs draw calls graph and save it to performance_graph_dx9.png
+If set to 1 will run in dx9 mode and record save a "FPS vs Draw Calls" graph to performance_graph_dx9.png
 
 ***
 
@@ -694,7 +694,7 @@ Defines length of draw up call underlying buffer length
 
 **Valid values**: FFFF to 256 MB
 
-Set this higher if draw up buffer is overflowed
+Set this higher if the draw up buffer is overflowed.
 
 ***
 
@@ -704,7 +704,7 @@ Various compatibility settings
 
 ### **occlusion**
 
-Defines how occlusion query are executed.
+Defines how the occlusion query is executed.
 
 **Default**: 0
 
@@ -712,19 +712,19 @@ Defines how occlusion query are executed.
 
 **Comment**: 
 
-If 1 will not execute query and return 1 on all query results
+If 0 it will not execute query and just returns 0 on all query results.
 
-If 0 will not execute query and return 0 on all query results
+If 1 it will not execute query and just returns 1 on all query results.
 
 If 2 or 3 will execute query. 
 
-Query execution will create big amount of pipeline stalls, i.e. max FPS will drop by huge amounts!
+Query execution will create big amount of pipeline stalls, i.e. max FPS will greatly decrease!
 
 ***
 
 ### **clear**
 
-Defines how render target and depth/stencil surfaces are cleared
+Defines how render target and depth/stencil surfaces is cleared
 
 **Default**: 0
 
@@ -732,9 +732,9 @@ Defines how render target and depth/stencil surfaces are cleared
 
 **Comment**: 
 
-Setting 0 will perform passthru call to dx12 - low CPU overhead, probably GPU stalls
+Setting to 0 will perform passthrough call to dx12 - low CPU overhead, probably GPU stalls
 
-Setting 1 will perform draw call based emulated surface clear - more CPU overhead, less GPU stalls
+Setting to 1 will perform draw call based emulated surface clear - more CPU overhead, less GPU stalls
 
 Try set this to 1 if you see unnatural GPU load.
 
@@ -750,21 +750,21 @@ Manages extra CPU based graphics API calls reduction
 
 **Comment**: 
 
-Setting 0 will make some calls be passed to dx12 directly without extra checks
+Setting to 0 will make some calls be passed to dx12 directly without extra checks
 
-Setting 1 will add CPU based checks prior to passing calls to dx12
+Setting to 1 will add CPU based checks prior to passing calls to dx12
 
 0 - lower CPU overhead, higher GPU overhead
 
 1 - higher CPU overhead, lower GPU overhead
 
-This option have meaning only if application API stream is bloated with reduntant calls
+This option only has any impact if the application API stream is bloated with reduntant calls
 
 ***
 
 ### **batch_commit**
 
-Defines what type of draw call submission will be used
+Defines what type of draw call submissions will be used
 
 **Default**: 0
 
@@ -772,9 +772,9 @@ Defines what type of draw call submission will be used
 
 **Comment**: 
 
-Setting 0 will use default pass-thru like submission
+Setting 0 will use the default passthrough like submissions
 
-Setting 1 will use more CPU hungry state-checking submission
+Setting 1 will use more CPU hungry state-checking submissions
 
 Use 1 if you see instancing overdraw / wrong geometry
 
@@ -790,13 +790,11 @@ Enables additional viewport reset on render target switch
 
 **Comment**: 
 
-Setting 0 will not perform viewport reset on render target switch
+Setting to 0 will not perform viewport reset on render target switch
 
-Setting 1 will perform that reset
+Setting to 1 will perform that reset
 
-Viewport reset on render target switch is default DX9 behaivour, 
-
-but some applications always set viewport on render target switch by their own code.
+Viewport reset on render target switch is default DX9 behaivour, but some applications always set viewport on render target switch by their own code.
 
 ***
 
@@ -812,7 +810,7 @@ Defines vfs root path
 
 **Comment**: 
 
-Change it if you want to keep pck files somewhere else or to load them from other path.
+Change it if you want to keep "*.pck" files somewhere else or to load them from other path.
 
 ***
 
@@ -824,9 +822,9 @@ Change it if you want to keep pck files somewhere else or to load them from othe
 
 **Comment**: 
 
-Mask to define which pck files should be memcached on startup
+Mask to define which "*.pck" files should be memcached on startup
 
-Bits to pck list:
+Bits to "*.pck" list:
 
 0x1 - shader_cso
 
@@ -846,7 +844,7 @@ Bits to pck list:
 
 # ***[end]***
 
-Marks end of config file, do not touch this section.
+This marks end of config file, DO NOT TOUCH THIS SECTION.
 
 
 
