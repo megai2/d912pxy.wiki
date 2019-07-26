@@ -471,6 +471,8 @@ Amount of threads used to perform replay operations, 4 is max.
 Mostly helps to increase max FPS on small draw call amounts per frame.(Low graphics effects settings)
 Also helps to parallelize load on low single core CPUs.
 
+Values greater then 1 currently requires powerfull GPU! If you hitting 100% GPU with 30 FPS when looking at sky, set it back to 1!
+
 ***
 
 ### **items_per_batch**
