@@ -1,4 +1,4 @@
-This build is compiled with ENABLE_METRICS and PERFORMANCE_GRAPH_WRITE defines for preprocessor.
+This build is compiled with ENABLE_METRICS define for preprocessor.
 
 # ENABLE_METRICS
 
@@ -89,19 +89,3 @@ Shows memory usage and related things
 8. VA - memory allocated in VA tables, in Mb
 9. heap - memory allocated in system memory heap, in Mb
 10. watched - amount of objects in garbadge collector queue
-
-
-# PERFORMANCE_GRAPH_WRITE 
-
-Allows library to accumulate frame time statistic with dependance on draw call count.
-
-_Saving of this data performed only on clean exit of application._
-
-Data are saved in 1024x1024 png image named performance_graph.png in working directory, with next legend:
-
-```
-  X: 8 batch calls/point starting at 0 batches on left
-  Y: 100us frame time / point starting at 10ms frame time on top
-```
-
-The more bright pixel is, the more frames in entire run was ended with particular frame time.
