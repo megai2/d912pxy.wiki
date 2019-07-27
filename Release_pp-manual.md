@@ -20,12 +20,13 @@ To open this files you need to install a baical server application from
 
 Open and import your p7d file.
 
-You should see at least 4 items inside of newly imported Gw2-64.exe line.
+You should see at least 5 items inside of newly imported Gw2-64.exe line.
 
 1. "d3d9dev proxy < ... >" is a proxy library text log trace
 2. "d912pxy" is a main library text log trace
 3. "dheap" is a descriptor heap metrics data
 4. "iframe" is a internal frame metrics data
+5. "api overhead" is a API overhead metrics data
 
 ### dheap metrics
 
@@ -40,30 +41,24 @@ Number of free descriptor heap slots.
 
 ### iframe metrics
 
-Group: time
+Group: total
 
-Basic frame time data
+Shows how much frame time in microseconds spend in various states
 
 1. sync - time of frame that was spend in synchronisation between threads
-2. prep - time of frame that was spend between iframe->start and iframe->end calls
+2. prep - time of frame that was spend preparing scene 
 3. exec - time of frame that was spend waiting for GPU work to be finished
-
-Group: overhead
-
-API overhead time
-
-1. vstream - time spend on vertex stream related calls
-2. texture - time spend on texture related calls
-3. device - time spend on IDirect3DDevice9 calls
-3. total - sum of 1,2 and 3
+4. residency - time of frame that was spend moving resources from/to VRAM to/from RAM 
+5. sync wake - time of frame that was spend waking threads to execute them
 
 Group: derived
 
 values derived from other counters
 
-1. prep per batch - time spend in Start-End period for one batch
-2. overhead per batch - time spend in API functions for one batch
+1. prep per batch - time spend in Start-End period for one batch, in microseconds
+2. overhead per batch - time spend in API functions for one batch, in microseconds
 3. app prep - % of "prep" time that was spend in app code, multiplied by 100
+4. overhead - part of iframe prep time spend in API code, in microseconds
 
 Group: counters
 
@@ -71,6 +66,30 @@ Various counters
 
 1. draws - how many DrawIndexedPrimitive calls was made in one frame
 2. cleans - how many objects was queued for deletion on this frame
+
+Group: thread
+
+How much time spend waiting for each of thread in microseconds
+
+1. buf - time spend waiting for buffer load thread
+2. rp0-rp3 - time spend waiting for replay threads
+3. text - time spend waitinf for texture load thread
+
+Group: mem
+
+Shows memory usage and related things
+
+1. pool/surf - amount of memory in Mb used in surface pool
+2. pool/ul  - amount of memory in Mb used in upload pool
+3. pool/vstream - amount of memory in Mb used in vstream pool
+4. ul/aligned/buf - amount of upload memory in Mb used to upload vstream data to GPU, aligned on allocation grain
+5. ul/aligned/tex - amount of upload memory in Mb used to upload texture data to GPU, aligned on allocation grain
+6. ul/raw/buf - amount of upload memory in Mb used to upload vstream data to GPU, aligned on query grain
+7. ul/raw/tex - amount of upload memory in Mb used to upload texture data to GPU, aligned on query grain
+8. VA - memory allocated in VA tables, in Mb
+9. heap - memory allocated in system memory heap, in Mb
+10. watched - amount of objects in garbadge collector queue
+
 
 # PERFORMANCE_GRAPH_WRITE 
 
