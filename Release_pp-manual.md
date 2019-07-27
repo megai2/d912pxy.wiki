@@ -89,3 +89,5 @@ Shows memory usage and related things
 8. VA - memory allocated in VA tables, in Mb
 9. heap - memory allocated in system memory heap, in Mb
 10. watched - amount of objects in garbadge collector queue
+11. VRAM - amount of VRAM usage, in Mb
+12. VRAM shared - amount of shared VRAM usage, in Mb
