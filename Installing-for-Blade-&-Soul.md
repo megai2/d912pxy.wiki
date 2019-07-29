@@ -11,4 +11,3 @@ Text guide:
 
 Notes: 
 - GPU usage will be much *bigger* if you have shadow range gfx setting more than 1
-- Taking a screenshot with the in-game tool will cause a crash
