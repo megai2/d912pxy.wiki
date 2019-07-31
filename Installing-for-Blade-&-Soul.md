@@ -19,7 +19,8 @@ Text guide:
 2. Unpack the d912pxy archive from [releases](https://github.com/megai2/d912pxy/releases) next to 64-bit Client.exe
 3. Install via installer to root folder or copy "d912pxy/dll/release/d3d9.dll" next to "Client.exe".
 4. Rename "d912pxy/bns_config.ini" file to "d912pxy/config.ini".
-5. Run game and hope it works fine!
+5. Run game and hope it works fine! 
+6. If game crashes, read this one https://github.com/megai2/d912pxy/wiki/Reporting-crashes
 
 Notes: 
 - GPU usage will be much *bigger* if you have shadow range gfx setting more than 1
