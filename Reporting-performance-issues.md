@@ -28,9 +28,11 @@ and some of them have a good habit of intrusive scanning that bug out code.
      - HDD/SSD are working without hitches.
   
      - No other hardware related issues.
+
+  6. Be sure that you properly configured vertical sync/variable refresh rate behaivour both in game settings and in driver settings.
   
-  6. If you still encounter issues, install _**Release_pp**_ by installer (Use standart release? N => 2)
-  7. Set "perf_graph=1" in config.
-  8. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
-  9. Exit the game properly, with no crash.
-  10. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs and performance_graph.png from game root folder.
+  7. If you still encounter issues, install _**Release_pp**_ by installer (Use standart release? N => 2)
+  8. Set "perf_graph=1" in config.
+  9. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
+  10. Exit the game properly, with no crash.
+  11. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs(next to game executable) and d912pxy/dx12_perf_graph.html.
