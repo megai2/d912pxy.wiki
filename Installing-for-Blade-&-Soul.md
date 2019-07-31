@@ -4,7 +4,9 @@ Text guide:
 
 0.
 ```
- Make sure that your GPU drivers is up to date and you have 3Gb+ free VRAM
+ Make sure that your GPU drivers is up to date.
+
+ Game will use up to x2.5 VRAM it was using, you need to adjust your settings ingame/bns buddy to fit your VRAM size! 
 
  Disable all overlay/video capturing software. 
 
