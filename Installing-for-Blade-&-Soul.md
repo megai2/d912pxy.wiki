@@ -25,3 +25,4 @@ Text guide:
 Notes: 
 - GPU usage will be much *bigger* if you have shadow range gfx setting more than 1
 - Due to the nature of some mods we can't guarantee compatibility with d912pxy
+- VRAM and RAM usage will increase by huge amounts, adjust your game settings to fit your PC
