@@ -1,14 +1,14 @@
   1. Check that you **do not hit VRAM or RAM limits**. If you hit it, do not report anything about performance.
 
-     - Check whether your GPU works in high-power mode, there is reports on odd behaviour for some GPUs. 
+  2. Check whether your GPU works in high-power mode, there is reports on odd behaviour for some GPUs. 
 
      Use special programs/driver settings to force high-power behaviour.
 
      Or workaround this by running any program on background that GPU recognizes for high-power behaviour.
 
-  2. Test performance only on clean d912pxy, without any chainload/overlay. I can't handle other mods' performance impact.
-  3. Check the original DX9 first! If original setup have unnatural drop of performance in your suggested scenario, it may be dependent on the game engine, not DX9 or DX12.
-  4. **Be sure that there is nothing on your system eating your own precious computational power.** 
+  3. Test performance only on clean d912pxy, without any chainload/overlay. I can't handle other mods' performance impact.
+  4. Check the original DX9 first! If original setup have unnatural drop of performance in your suggested scenario, it may be dependent on the game engine, not DX9 or DX12.
+  5. **Be sure that there is nothing on your system eating your own precious computational power.** 
   
      - Antiviruses - mostly working on a realtime, they eat ton of performance, 
 and some of them have a good habit of intrusive scanning that bug out code.
@@ -21,7 +21,7 @@ and some of them have a good habit of intrusive scanning that bug out code.
      - Other programs in background - commonly there is something running, like web browser.  
      _Solution_: turn this programms off when you testing performance.
   
-  5. **Be sure that your hardware is healthy**
+  6. **Be sure that your hardware is healthy**
   
      - Cooling systems are clean and effective.
 
@@ -29,10 +29,10 @@ and some of them have a good habit of intrusive scanning that bug out code.
   
      - No other hardware related issues.
 
-  6. Be sure that you properly configured vertical sync/variable refresh rate behaivour both in game settings and in driver settings.
+  7. Be sure that you properly configured vertical sync/variable refresh rate behaivour both in game settings and in driver settings.
   
-  7. If you still encounter issues, install _**Release_pp**_ by installer (Use standart release? N => 2)
-  8. Set "perf_graph=1" in config.
-  9. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
-  10. Exit the game properly, with no crash.
-  11. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs(next to game executable) and d912pxy/dx12_perf_graph.html.
+  8. If you still encounter issues, install _**Release_pp**_ by installer (Use standart release? N => 2)
+  9. Set "perf_graph=1" in config.
+  10. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
+  11. Exit the game properly, with no crash.
+  12. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs(next to game executable) and d912pxy/dx12_perf_graph.html.
