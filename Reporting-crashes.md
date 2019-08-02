@@ -15,6 +15,14 @@
   Next, be sure you are on latest release of d912pxy.
 
   Next, if you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
+
+  If you have error message in log.txt that says 
+
+```
+[ error ] GPU command list | GPU cl execution took X ms time! Probably TDR crash 
+```
+  You need to adjust TdrDelay value in your registry to something like 10 instead of default 2
+ [Read about this](https://docs.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys) or just use d912pxy/tdr_delay_10.reg (keep in mind that to restore default TdrDelay you need to run d912pxy/tdr_delay_default.reg)
   
   Then, if you are still here, make sure that config option enable_veh is set to 1, try to reproduce your problem and
 post it [here](https://github.com/megai2/d912pxy/issues/13) with 
