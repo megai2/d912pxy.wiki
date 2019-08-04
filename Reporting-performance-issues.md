@@ -29,7 +29,9 @@ and some of them have a good habit of intrusive scanning that bug out code.
   
      - No other hardware related issues.
 
-  7. Be sure that you properly configured vertical sync/variable refresh rate behaivour/triple buffering both in game settings and in driver settings. This options change frame synchronization, making different frame limiting situations. All off should yield uncapped fps.
+  7. Be sure that you properly configured vertical sync/variable refresh rate behaivour/triple buffering both in game settings and in driver settings. 
+This options define frame synchronization, making different frame limiting situations. 
+All "off" should yield uncapped fps.
   
   8. If you still encounter issues, install _**Release_pp**_ by installer or take it from d912pxy/dll if installer is not an option (Use standart release? N => 2)
   9. Set "perf_graph=1" in config.
