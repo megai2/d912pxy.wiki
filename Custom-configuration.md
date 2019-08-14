@@ -136,7 +136,7 @@ This creates big amounts of unique groups that can't be easily categorized to ma
 
 Instead of per group config, this config is global for all surface pooling groups!
 
-Due to surface object sizes (from 1x1x1bpp to 1024*1024*32bpp) changing this config option: 
+Due to surface object sizes (from 1x1x1bpp to 1024\*1024\*32bpp) changing this config option: 
 
 **WILL GREATLY INCREASE VRAM AND RAM USAGE WHILE ULTIMATELY REDUCING FRAME STUTTER & LAG**
 
