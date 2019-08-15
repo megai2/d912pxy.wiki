@@ -175,6 +175,26 @@ Change this if you encounter "out of memory" crashes related to VA tables, while
 
 ***
 
+### **keep_resident** 
+
+Controls pooled object residency rules
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**:
+
+If set to 0 and object in pool is released, but not deleted, it will be marked for unload from VRAM.
+If set to 1, it will not be marked for unload.
+
+Setting 1 will increace VRAM usage, but reduce some stuttering on high enough VRAM usage levels.
+Setting 0 will decreace VRAM usage, but add some stuttering when VRAM usage is more than GPU driver wants to keep game at.
+
+Also setting 1 and having less VRAM than game will use, will cause crash due to out of memory.
+
+***
+
 # **[samplers]**
 
 Configuraion on texture samplers
@@ -797,6 +817,24 @@ Setting to 0 will not perform viewport reset on render target switch
 Setting to 1 will perform that reset
 
 Viewport reset on render target switch is default DX9 behaivour, but some applications always set viewport on render target switch by their own code.
+
+***
+
+### **unsafe_dup**
+
+Controls Draw*PrimitiveUP safety checks
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Setting 1 will cut out vstream binds push/pop.
+Settting 0 will keep it.
+
+If game API stream ensures IB/VS/Freq reset after DUP calls, this can be set 1 to cut some overhead.
+Otherwise keeping 0 is recommended.
 
 ***
 
