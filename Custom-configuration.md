@@ -123,7 +123,8 @@ Pooling limits for surfaces
 String formatted as:
 "WXXXX" in hex
 
-W - same as W in other limit config entris
+W - same as W in other limit config entries
+
 XXXX - amount of presistent objects for every width-height-format-mipLevels-rt/ds "keyed" surface
 
 **Comment**: 
