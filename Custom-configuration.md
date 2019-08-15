@@ -186,9 +186,11 @@ Controls pooled object residency rules
 **Comment**:
 
 If set to 0 and object in pool is released, but not deleted, it will be marked for unload from VRAM.
+
 If set to 1, it will not be marked for unload.
 
 Setting 1 will increace VRAM usage, but reduce some stuttering on high enough VRAM usage levels.
+
 Setting 0 will decreace VRAM usage, but add some stuttering when VRAM usage is more than GPU driver wants to keep game at.
 
 Also setting 1 and having less VRAM than game will use, will cause crash due to out of memory.
