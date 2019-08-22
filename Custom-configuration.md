@@ -414,9 +414,9 @@ Clear the shader cache completely before setting this option to 1.
 
 Defines how to handle DX9 NaN behaivour
 
-**Default**: 41
+**Default**: 81
 
-**Valid values**: 0-63
+**Valid values**: 0-255
 
 **Comment**: 
 
@@ -426,9 +426,11 @@ This is a bit field defining a number of flags for HLSL recompiler.
 Bit 0 - if set will prevent RCP opcode returning INF in VS
 Bit 1 - if set will prevent RSQ opcode returning INF in VS
 Bit 2 - if set will cull vertexes with NaN position
-Bit 3 - if set will prevent RCP opcode returning INF in PS
-Bit 4 - if set will prevent RSQ opcode returning INF in PS
-Bit 5 - if set will ignore pixels with NaN color
+Bit 3 - if set will prevent NRM opcode returning NaN in VS
+Bit 4 - if set will prevent RCP opcode returning INF in PS
+Bit 5 - if set will prevent RSQ opcode returning INF in PS
+Bit 6 - if set will ignore pixels with NaN color
+Bit 7 - if set will prevent NRM opcode returning NaN in PS
 ```
 
 This will only take effect after shader cache cleanup.
