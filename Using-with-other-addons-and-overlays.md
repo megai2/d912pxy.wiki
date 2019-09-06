@@ -2,12 +2,12 @@ Currently d912pxy works with
 
 1. ArcDPS - DPS metric and general multitool addon http://www.deltaconnected.com/arcdps/
 2. GW2Radial - customizable radial menu overlay to select a mount, novelty item and more https://github.com/Friendly0Fire/GW2Radial
-3. ReShade - generic post-processing injector for games and video software https://reshade.me/
+3. ReShade 4.3 - generic post-processing injector for games and video software https://reshade.me/
 4. GW2 Taco - Guild Wars 2 Tactical Overlay GW2 http://www.gw2taco.com/
 
 Follow this naming rules to make specific addons work together:
 
-    ReShade should be installed as dxgi.dll (probably you need to put it next to Gw2-64.exe)
+    ReShade should be installed as dxgi.dll and have dx12 support (version 4.3 and up) (probably you need to put it next to Gw2-64.exe) 
 
     If you use GW2Radial install d912pxy as d912pxy.dll
 
