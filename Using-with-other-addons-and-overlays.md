@@ -16,3 +16,5 @@ Follow this naming rules to make specific addons work together:
     If you use ArcDPS and GW2Radial, install ArcDPS as d3d9.dll, GW2Radial as d3d9_chainload.dll, and d912pxy as d912pxy.dll
 
 
+Alternative description for reshade => https://github.com/megai2/d912pxy/issues/38#issuecomment-520420672
+
