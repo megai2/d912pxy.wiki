@@ -3,6 +3,8 @@
   If your game crashes without d912pxy don't ask about this here because d912pxy does zero modification to the game data.
   
   Make sure that the game runs without d912pxy!
+
+## General troubleshooting
   
   Next, update your driver and directx9.
   
@@ -14,7 +16,9 @@
 
   Next, be sure you are on latest release of d912pxy.
 
-  Next, if you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
+## 3-rd party programms influence
+
+  If you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
 
   List of programms that can cause problems:
 
@@ -33,6 +37,7 @@ Hamachi
 ```
   If you not sure about some programm: disable it for a test.
 
+## TDR problems
 
   If you have error message in log.txt that says 
 
@@ -41,7 +46,9 @@ Hamachi
 ```
   You need to adjust TdrDelay value in your registry to something like 10 instead of default 2
  [Read about this](https://docs.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys) or just use d912pxy/tdr_delay_10.reg (keep in mind that to restore default TdrDelay you need to run d912pxy/tdr_delay_default.reg)
-  
+
+## Actual crash
+
   Then, if you are still here, make sure that config option enable_veh is set to 1, try to reproduce your problem and
 post it [here](https://github.com/megai2/d912pxy/issues/13) with 
   
