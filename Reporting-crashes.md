@@ -1,20 +1,31 @@
+## Outline
   Do not ask game support about these crashes!
   
   If your game crashes without d912pxy don't ask about this here because d912pxy does zero modification to the game data.
   
   Make sure that the game runs without d912pxy!
 
+  Next read this one page fully **from start to the end**, _do not waste yours and mine time_.
+
 ## General troubleshooting
+
+  Look again at [Installing](https://github.com/megai2/d912pxy/wiki/Installing) . Do you meen specified requirements?
   
-  Next, update your driver and directx9.
+  Update your driver and directx9.
   
+  (nvidia driver https://www.nvidia.com/Download/index.aspx)
+
+  (amd driver https://www.amd.com/ru/support)
+
   (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
 
   If you see something related to missing DLL file, also try to install MSVC redistributable 
  
   (link to vc redist https://aka.ms/vs/15/release/vc_redist.x64.exe)
 
-  Next, be sure you are on latest release of d912pxy.
+  Be sure you are on latest release of d912pxy.
+
+  Check that you have write access in game directory or run game as admin to bypass that.
 
 ## 3-rd party programms influence
 
