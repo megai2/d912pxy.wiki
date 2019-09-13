@@ -9,7 +9,7 @@
 
 ## General troubleshooting
 
-  Look again at [Installing](https://github.com/megai2/d912pxy/wiki/Installing) . Do you meen specified requirements?
+  Look again at [Installing](https://github.com/megai2/d912pxy/wiki/Installing) . Do you meet specified requirements?
   
   Update your driver and directx9.
   
@@ -23,7 +23,7 @@
  
   (link to vc redist https://aka.ms/vs/15/release/vc_redist.x64.exe)
 
-  Be sure you are on latest release of d912pxy.
+  Be sure you are on latest release of d912pxy and that install is clean (delete d912pxy folder and install it again).
 
   Check that you have write access in game directory or run game as admin to bypass that.
 
@@ -60,7 +60,9 @@ Hamachi
 
 ## Actual crash
 
-  Then, if you are still here, make sure that config option enable_veh is set to 1, try to reproduce your problem and
+  If nothing above helped, **reboot your PC.**
+
+  Then, if you are still crashing, make sure that config option enable_veh is set to 1, try to reproduce your problem and
 post it [here](https://github.com/megai2/d912pxy/issues/13) with 
   
     1. Log file form P7logs or d912pxy/log.txt
