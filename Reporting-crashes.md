@@ -16,6 +16,24 @@
 
   Next, if you use some other overlay/addon/tool that hooks graphics API, please, try to run d912pxy without it first. **If crash occurs only with overlay/addon/tool, please add this info to your report!**
 
+  List of programms that can cause problems:
+
+```
+MSI Afterburner
+Riva Tuner Statistics Server
+Logitech® GamePanel™ LCD 
+Nahimic audio drivers/tools
+Razer Synapse/other Razer tools
+OBS/Other video grabbing programs
+Asus GPU Tweak
+Intrusive antiviruses
+Windows DVR/Windows GameBar
+Discord/TeamSpeak/Mumble overlay
+Hamachi
+```
+  If you not sure about some programm: disable it for a test.
+
+
   If you have error message in log.txt that says 
 
 ```
