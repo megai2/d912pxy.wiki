@@ -5,6 +5,9 @@ Currently d912pxy works with
 3. ReShade 4.3 - generic post-processing injector for games and video software https://reshade.me/
 4. GW2 Taco - Guild Wars 2 Tactical Overlay GW2 http://www.gw2taco.com/
 
+Other tools like nvidia shadowplay, obs, discord overlay typically work, but can be unstable for some reasons.
+Note that compatibility on win7 is very very limited due to dx12 port to win7.
+
 Follow this naming rules to make specific addons work together:
 
     ReShade should be installed as dxgi.dll and have dx12 support (version 4.3 and up) (probably you need to put it next to Gw2-64.exe) 
