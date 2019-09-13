@@ -2,7 +2,7 @@
 # Requirements
 
 **Minimal**:
-1. Windows 7 x64 with [Platform update](https://www.microsoft.com/en-us/download/details.aspx?id=36805) or Windows 10 x64
+1. Windows 7 x64 with [Platform update](https://www.microsoft.com/en-us/download/details.aspx?id=36805) or Windows 10 x64 (no Windows 8 folks)
 2. DirectX 12 capable GPU with at least feature level 11_0 support and shader model 5.1 support
 3. 1GB VRAM
 4. 6GB system RAM
