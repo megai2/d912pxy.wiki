@@ -45,6 +45,7 @@ Intrusive antiviruses
 Windows DVR/Windows GameBar
 Discord/TeamSpeak/Mumble overlay
 Hamachi
+ArcDPS
 ```
   If you not sure about some programm: disable it for a test.
 
