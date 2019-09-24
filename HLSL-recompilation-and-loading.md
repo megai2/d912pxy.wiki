@@ -43,3 +43,6 @@ This means that draw calls with newly loaded shader are working properly in DX9,
 TL;DR; **d912pxy loads shaders asynchrounosly, because there is no efficient way to load them instantly.**
 
 This can create some visual errors, but results in **much** better (200% of min. FPS boost) performance and smooth frame rates. 
+
+
+If you want to fix this, enable PSO precompile in config file.
