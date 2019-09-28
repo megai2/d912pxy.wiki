@@ -725,6 +725,24 @@ Set this higher if the draw up buffer is overflowed.
 
 ***
 
+### **nv_disable_throttle**
+
+Allows to disable nvidia power throttle
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+Set 1 to disable nvidia gpu dynamic power managment
+
+**WARNING** this option is unsafe as it will left gpu in highpower state for
+
+underfined time period if game crashes
+
+Set 0(default) to keep things intact
+
+***
+
 # **[compat]**
 
 Various compatibility settings
@@ -870,6 +888,32 @@ Change it if you want to keep "*.pck" files somewhere else or to load them from 
 Mask to define which "*.pck" files should be memcached on startup
 
 Bits to "*.pck" list:
+
+0x1 - shader_cso
+
+0x2 - shader_profiles
+
+0x4 - pso_cache
+
+0x8 - pso_precompile
+
+0x10 - shader_sources
+
+0x20 - derived_cso_vs
+
+0x40 - derived_cso_ps
+
+***
+
+### **write_mask**
+
+**Default**: 0
+
+**Valid values**: any hex value
+
+**Comment**: 
+
+Mask to define which VFS group will be in ready only mode
 
 0x1 - shader_cso
 
