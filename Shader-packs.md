@@ -8,4 +8,5 @@ TODO
 
 # BnS shader packs
 
-TODO
+Jojo's Pck Files:
+https://drive.google.com/drive/folders/11MzUnePKTit0c29NsCwffYUAOFez42KA?usp=sharing
