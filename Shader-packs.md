@@ -4,7 +4,7 @@ Unpack *.pck files from provided archives into d912pxy/pck (or d912pxy/pck_bns f
 
 # GW2 shader packs
 
-TODO
+Alrai's all in one (updated 2019/09/30): https://drive.google.com/drive/folders/1gy6Gu5QKYAnMD1A8SlqtqCuHq7i99dF0?usp=sharing
 
 # BnS shader packs
 
