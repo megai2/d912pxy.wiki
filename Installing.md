@@ -29,24 +29,30 @@ Performance results are dependant on your hardware.
 5. Recommended: Disable Windows Defender due to false-triggers/intrusive checking/overprotection. (or whitelist d912pxy)
 6. Download the latest release [from here](https://github.com/megai2/d912pxy/releases).
 7. Unpack it into the game folder, so that the unpacked d912pxy folder is in the game's root folder (next to game .exe file). 
-8. Run the install.exe within the unpacked d912pxy folder (if install.exe is not present in the d912pxy after unpacking, check your Windows Defender activity). Windows Defender might block the execution of the installer. In that case click the "show more" label and another button will appear in the bottom right, which will allow you to run it anyways. 
+    ```
+    Guild Wars 2
+     +-bin64\
+     +-d912pxy\
+     | Gw2-64.exe
+    ```
+8. Run the `install.exe` within the unpacked `d912pxy` folder (if `install.exe` is not present in the `d912pxy` after unpacking, check your Windows Defender activity). Windows Defender might block the execution of the installer. In that case click the "show more" label and another button will appear in the bottom right, which will allow you to run it anyways. 
 9. Use default installation parameters by pressing "Enter" until the program exits or choose custom install to configure the installation according to your preferences.
-10. You should see d912pxy/log.txt file created after the game is run if installed correctly.
+10. You should see `d912pxy/log.txt` file created after the game is run if installed correctly.
 11. Read info on [troubleshooting](https://github.com/megai2/d912pxy#troubleshooting) if you have problems.
 12. Optional: Read additional info if you installing this for Blade&Soul [here](https://github.com/megai2/d912pxy/wiki/Installing-for-Blade-&-Soul)
 13. Optional: [Custom configure](https://github.com/megai2/d912pxy/wiki/Custom-configuration) d912pxy for your hardware and needs 
 
 # Uninstalling
 
-1. Run the install.exe within the d912pxy folder
+1. Run the `install.exe` within the `d912pxy\` folder
 2. Choose "Remove" by entering 2 during the fifth input prompt 
-3. Manually remove the d912pxy folder
+3. Manually remove the `d912pxy` folder
 
 # Updating
 
 Follow install instructions or do a clean install(Unistall->Install) if d912pxy is not working after update.
 
-# Working with "dx_debug=1"
+# Working with `dx_debug=1`
 
 The common problem with debug runtime is absence of "Graphics tools" on system, that are removed somehow due to system updates.
 
