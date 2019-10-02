@@ -6,6 +6,8 @@
 
      Or workaround this by running any program on background that GPU recognizes for high-power behaviour.
 
+     Or set nv_disable_throttle value to 1 in config file if you have NVidia GPU
+
   3. Test performance only on clean d912pxy, without any chainload/overlay. I can't handle other mods' performance impact.
   4. Check the original DX9 first! If original setup have unnatural drop of performance in your suggested scenario, it may be dependent on the game engine, not DX9 or DX12.
   5. **Be sure that there is nothing on your system eating your own precious computational power.** 
