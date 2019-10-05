@@ -4,7 +4,7 @@ Unpack *.pck files from provided archives into d912pxy/pck (or d912pxy/pck_bns f
 
 # GW2 shader packs
 
-Alrai's profile patches and precompiled shaders (updated 2019/10/05): https://drive.google.com/drive/folders/1gy6Gu5QKYAnMD1A8SlqtqCuHq7i99dF0?usp=sharing
+It's been suggested against using precompiled shader packs for GW2. Please just wait for everything to load- less visual errors that way.
 
 # BnS shader packs
 
