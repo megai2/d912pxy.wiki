@@ -18,6 +18,7 @@ There are several sections in that file:
 1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
 1. [**compat**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#compat) 
 1. [**vfs**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#vfs) 
+1. [**extras**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#extras) 
 1. [**end**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#end) 
 
 # **[pooling]**
