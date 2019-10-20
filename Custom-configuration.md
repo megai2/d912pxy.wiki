@@ -14,6 +14,7 @@ There are several sections in that file:
 1. [**mt**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#mt) 
 1. [**log**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
 1. [**upload**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
+1. [**batching**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#batching) 
 1. [**misc**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
 1. [**compat**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#compat) 
 1. [**vfs**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#vfs) 
@@ -659,6 +660,46 @@ Range of 5-10 is recommended.
 
 Setting this to a value that's too high can create memory trashing if CPU can't keep with upload requests from game.
 
+***
+
+# **[batching]** 
+
+Specifies options for GPU data batching algorithm
+
+### **force_new**
+
+Controls batch data set reusage
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**:
+
+Set 1 to force make new batch on every draw call
+Set 0 to reuse batch if no data is written to GPU between draw calls
+
+Keeping 0 will increase performance, while probably causing some rare GPU crashes(in BnS), set 1 if you experience them.
+
+***
+
+### **raw_gpuw**
+
+Controls how GPU data writes are processed
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**:
+
+Setting 0 will use delta compression on CPU and unpack on GPU
+Setting 1 will use will use simply memory copy on CPU and read on GPU
+
+Use 1 if you are GPU bottlenecked. 
+
+***
+
 # **[misc]**
 
 Various settings without categories
@@ -928,6 +969,130 @@ Mask to define which VFS group will be in ready only mode
 0x20 - derived_cso_vs
 
 0x40 - derived_cso_ps
+
+***
+
+# ***[extras]***
+
+### **enable**
+
+Enables/Disables extra features
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+If set 0, none of extra features will work.
+If set 1, features enabled in this config section will be used.
+
+Expect some performance drop when using all extra features.
+
+***
+
+### **fps_limit**
+
+Controls FPS limiter
+
+**Default**: 0
+
+**Valid values**: 0-1000
+
+**Comment**: 
+
+If set to value other then 0, will limit max FPS to that value
+
+***
+
+### **show_fps**
+
+Shows fps counter in overlay
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+***
+
+### **show_draw_count**
+
+Shows draw count in overlay
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Shows draw count and batch count. Batch count can be lower if some of batch data is reused.
+
+Actual FPS depends on batch count more, that on draw count.
+
+***
+
+### **show_fps_graph**
+
+Shows FPS graph
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Shows simple FPS-vs-time graph with 256 points 
+
+***
+
+### **show_timings**
+
+Shows internal timings
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Currently will show time spent in Present call.
+This time is sum of thread sync time and gpu wait time.
+
+***
+
+### **show_pso_compile_que**
+
+Shows PSO compile queue length
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Shows how much PSO items are queued for compilation on PSO compile thread.
+
+If this value is not 0, some draws are skipped while shaders are recompiled and loaded in.
+
+If this value stuck on high numbers, even after game reload, consider using PSO precompile.
+
+***
+
+### **show_gc_que**
+
+Shows cleanup thread queue length
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Shows how much objects are on cleanup thread queue.
+
+This value and its behaivour can vary on pooling and cleanup configuration.
+
+If you experience too much RAM/VRAM usage and this value is high, consider chainging pooling and cleanup configuration to use less RAM/VRAM
 
 ***
 
