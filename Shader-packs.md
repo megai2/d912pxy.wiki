@@ -13,6 +13,6 @@ Jojo's Pck Files:
 
 https://drive.google.com/drive/folders/11MzUnePKTit0c29NsCwffYUAOFez42KA?usp=sharing
 
-Nekopara's AIO:
+Nekopara's AIO (updated 20191023):
 
 https://drive.google.com/drive/folders/1f-GnHV-uBqNjuNaXaChFQCOrrFAoDHd2?usp=sharing
