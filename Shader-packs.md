@@ -12,3 +12,7 @@ Alrai's basic shader pack (updated 20191005) : https://drive.google.com/drive/fo
 Jojo's Pck Files:
 
 https://drive.google.com/drive/folders/11MzUnePKTit0c29NsCwffYUAOFez42KA?usp=sharing
+
+Nekopara's AIO:
+
+https://drive.google.com/drive/folders/1f-GnHV-uBqNjuNaXaChFQCOrrFAoDHd2?usp=sharing
