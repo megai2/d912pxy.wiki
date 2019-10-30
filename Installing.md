@@ -27,7 +27,7 @@ Performance results are dependant on your hardware.
 3. Recommended: Update GPU drivers. 
 4. Recommended: Select Windowed/Windowed Fullscreen in the game's graphics settings.
 5. Recommended: Disable Windows Defender due to false-triggers/intrusive checking/overprotection. (or whitelist d912pxy)
-6. Download the latest release [from here](https://github.com/megai2/d912pxy/releases).
+6. Download the latest release [from here](https://github.com/megai2/d912pxy/releases), or install the [addon manager](https://github.com/fmmmlee/GW2-Addon-Manager), use it to download d912pxy, and skip to step 10.
 7. Unpack it into the game folder, so that the unpacked d912pxy folder is in the game's root folder (next to game .exe file). 
     ```
     Guild Wars 2
