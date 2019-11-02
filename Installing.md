@@ -38,7 +38,7 @@ Performance results are dependant on your hardware.
 8. Run the `install.exe` within the unpacked `d912pxy` folder (if `install.exe` is not present in the `d912pxy` after unpacking, check your Windows Defender activity). Windows Defender might block the execution of the installer. In that case click the "show more" label and another button will appear in the bottom right, which will allow you to run it anyways. 
 9. Use default installation parameters by pressing "Enter" until the program exits or choose custom install to configure the installation according to your preferences.
 10. You should see `d912pxy/log.txt` file created after the game is run if installed correctly.
-11. On clean/first install of tool you need to wait for shader compilation if you see black screen.
+11. On clean/first install of tool you need to wait for shader compilation if you see black screen/long loading of objects.
 12. Read info on [troubleshooting](https://github.com/megai2/d912pxy#troubleshooting) if you have problems.
 13. Optional: Read additional info if you installing this for Blade&Soul [here](https://github.com/megai2/d912pxy/wiki/Installing-for-Blade-&-Soul)
 14. Optional: [Custom configure](https://github.com/megai2/d912pxy/wiki/Custom-configuration) d912pxy for your hardware and needs 
