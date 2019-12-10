@@ -9,6 +9,6 @@ Alrai's basic shader pack (updated 20191005) : https://drive.google.com/drive/fo
 
 # BnS shader packs
 
-Jojo's Pck Files + Nekopara's AIO:
+Jojo's Pck Files(Updated as needed) + Nekopara's AIO (Updated: 09/12/2019):
 
 https://drive.google.com/drive/folders/11MzUnePKTit0c29NsCwffYUAOFez42KA?usp=sharing
