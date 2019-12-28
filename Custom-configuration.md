@@ -363,9 +363,9 @@ Enables shader profiling mode to be used for draw calls
 
 **Comment**: 
 
-Set 1 to write shader profiles.
+Set 1 to write shader profiles. Shader profiles define HLSL recompilation result.
 
-Shader profiles define HLSL recompilation result.
+If this value is set to 1, precompiled PSO textures will be ignored and rebuilt on each run.
 
 Read more here: https://github.com/megai2/d912pxy/wiki/HLSL-recompilation-and-loading#shader-profiles
 
