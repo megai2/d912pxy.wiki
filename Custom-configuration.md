@@ -114,6 +114,21 @@ Please note, there is no memory limit checking inside of d912pxy, setting this s
 
 ***
 
+### **surface_alloc_step** 
+
+Size of memory region in megabytes allocated for texture objects to feed from.
+
+**Default**: 0
+
+**Valid values**: 0-1024. 
+
+**Comment**: 
+
+If setted above 0 heavy memory fragmentation trashing occurs, don't use it!
+
+***
+
+
 ### **surface_limits** 
 
 Pooling limits for surfaces
@@ -256,6 +271,68 @@ Very high values (>1000), and very low values (<50), can negatively affect perfo
 
 Setting too high can create an endless cleanup loop that will greatly reduce performance!
 
+***
+
+### **soft_limit** 
+
+Amout of objects in GC queue to trigger no-subsleep cleanups
+
+**Default**: 3000
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+When GC queue fills up to amount of objecs specified in this setting
+
+GC will stop performing waits after object deletion, using more CPU time
+
+but clearing memory faster
+
+Increasing this value will increase RAM and VRAM usage, and lower CPU based stutters
+
+Lowering this value will decrease RAM and VRAM usage, and induce CPU based stutters
+
+***
+
+### **hard_limit** 
+
+Amout of objects in GC queue to trigger forced cleanups
+
+**Default**: 4000
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+Same as soft_limit, but triggers forced cleanups
+
+Forced cleanup ignores object lifetime and delete it right now without any waits
+
+Increasing this value will increase RAM and VRAM usage, and lower CPU based stutters
+
+Lowering this value will decrease RAM and VRAM usage, and induce CPU based stutters
+
+***
+
+### **after_reset_maid** 
+
+Controls how much full cleanups will be performed after device reset call
+
+**Default**: 2
+
+**Valid values**: 0-INF
+
+**Comment**: 
+
+If > 0, will trigger full GC clean N times after device reset is called
+
+RAM usage will be lower on map changes/videomode changes/etc, but some lags can be ocurred after said actions
+
+Lowering this value will increase RAM and VRAM usage, and lower CPU based stutters
+
+Increasing this value will decrease RAM and VRAM usage, and induce CPU based stutters
+
 # **[sdb]**
 
 Shader database configuration
@@ -279,63 +356,45 @@ Also needed for the PSO precompile feature.
 
 ***
 
-### **use_pso_precompile**
+### **load_pso_cache**
 
-How to use PSO precompilation
+Controls PSO cache loading
 
 **Default**: 0
 
-**Valid values**: 0-3
+**Valid values**: 0-1
 
 **Comment**: 
 
-Will not work without keep_pairs=1 and use_pso_key_cache=1 or 3
+Will not work without keep_pairs=1 and vfs precache mask enabled for PSO related bids
 
 ```
-0 - disable
-1 - allows to save shader pair pso mappings at runtime
-2 - allows to load & precompile pso for saved shader pairs at startup
-3 - both
+0 - do not load pso cache at startup
+1 - load PSO cache & precompile PSOs at startup
 ```
-
-PSO precompile data are saved to "d912pxy/pck/pso_precompile.pck"
-
-**"pso_precompile.pck" data is dependent on "pso_cache.pck" data, do not replace/change "pso_cache.pck" if you generated "pso_precompile.pck", delete both if needed**
 
 This will increase memory usage from startup. 
 
-Continuously running the game with this value set to 1 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM).
-
-It's suggested running 3 for some time and then setting this to 2.
-
 ***
 
-### **use_pso_key_cache**
+### **save_pso_cache**
 
-How to cache PSO keys
+Controls PSO cache saving
 
 **Default**: 0
 
-**Valid values**: 0-3
+**Valid values**: 0-1
 
 **Comment**: 
 
 ```
 0 - disable
-1 - allows pso key cache to be read at startup
-2 - allows pso key cache to be written to at runtime
-3 - allows pso key cache to be both read and written to
+1 - save PSO cache & precompile list data
 ```
 
-PSO keys are saved to "d912pxy/pck/pso_cache.pck"
+This will lower performance if enabled
 
-**"pso_precompile.pck" data is dependent on "pso_cache.pck" data, do not replace/change "pso_cache.pck" if you generated "pso_precompile.pck", delete both if needed**
-
-This will increase memory usage from startup.
-
-Continuously running the game with this value set to 2 or 3 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM).
-
-It's suggested running 3 for some time and then setting this to 1.
+Continuously running the game with this value set to 1 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM that is used if pso cache loading is enabled).
 
 ***
 
@@ -365,11 +424,9 @@ Enables shader profiling mode to be used for draw calls
 
 Set 1 to write shader profiles. Shader profiles define HLSL recompilation result.
 
-If this value is set to 1, precompiled PSO textures will be ignored and rebuilt on each run.
+Consider setting this option to 1 only if YOU KNOW WHAT YOU DOING OR FOLLOWING SOME INSTRUCTIONS!
 
 Read more here: https://github.com/megai2/d912pxy/wiki/HLSL-recompilation-and-loading#shader-profiles
-
-Please note - new shader profiles are not used until shader cache is cleared.
 
 ***
 
@@ -383,11 +440,7 @@ Forces HLSL recompiler to define unused registers
 
 **Comment**: 
 
-Setting 1 will define unused registers in the shader's IO signatures. 
-
-This can create slowdown, but also can help with some register ordering without using realtime checks.
-
-This will only take effect after shader cache cleanup.
+Obsolete, not use
 
 ***
 
@@ -793,7 +846,7 @@ Various compatibility settings
 
 Defines how the occlusion query is executed.
 
-**Default**: 0
+**Default**: 1
 
 **Valid values**: 0-3
 
@@ -921,7 +974,7 @@ Change it if you want to keep "*.pck" files somewhere else or to load them from 
 
 ### **memcache_mask**
 
-**Default**: 6F
+**Default**: 63
 
 **Valid values**: any hex value
 
