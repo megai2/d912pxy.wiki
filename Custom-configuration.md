@@ -366,6 +366,10 @@ Controls PSO cache loading
 
 **Comment**: 
 
+When enabled, this fixes missing graphics/delayed graphics/pop-ins/wrong looking texturing/long graphics load time, 
+
+if enough data is present in PSO cache
+
 Will not work without keep_pairs=1 and vfs precache mask enabled for PSO related bids
 
 ```
