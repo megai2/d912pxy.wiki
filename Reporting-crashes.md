@@ -21,7 +21,7 @@
 
   If you see something related to missing DLL file, also try to install MSVC redistributable 
  
-  (link to vc redist https://aka.ms/vs/15/release/vc_redist.x64.exe)
+  (link to vc redist https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
 
   Be sure you are on latest release of d912pxy and that install is clean (delete d912pxy folder and install it again).
 
