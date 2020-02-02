@@ -6,6 +6,7 @@
 2. DirectX 12 capable GPU with at least feature level 11_0 support and shader model 5.1 support
 3. 1GB VRAM
 4. 6GB system RAM
+5. CPU with AVX support (since v2.0)
 
 **Minimal requirements are just an estimate, and it is NOT GUARANTEED that it will work with the minimal specs.**
 
@@ -14,6 +15,7 @@
 2. DirectX 12 capable GPU with feature level 11_1 support
 3. 4GB VRAM
 4. 16GB system RAM
+5. CPU with AVX support (since v2.0)
 
 
 Performance results are dependent on your hardware.
