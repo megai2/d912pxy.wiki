@@ -1154,6 +1154,25 @@ If you experience too much RAM/VRAM usage and this value is high, consider chain
 
 ***
 
+### **enable_config_editor**
+
+Enables the in-game d912pxy config editor
+
+**Default**: 0
+
+**Valid values**: 0-1
+
+**Comment**: 
+
+Adds the function to edit d912pxy's configuration to the overlay. 
+
+If any of the other "show_*" extras is enabled a button to access the config editor will appear when the overlay is in edit mode, otherwise it will be the initial overlay window.
+
+Restart the game to apply config changes.
+
+***
+
+
 # ***[end]***
 
 This marks end of config file, DO NOT TOUCH THIS SECTION.
