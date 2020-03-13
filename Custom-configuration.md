@@ -1166,7 +1166,7 @@ Enables the in-game d912pxy config editor
 
 Adds the function to edit d912pxy's configuration to the overlay. 
 
-If any of the other "show_*" extras is enabled a button to access the config editor will appear when the overlay is in edit mode, otherwise it will be the initial overlay window.
+If any of the other "show_*" extras is enabled, a button to access the config editor will appear when the overlay is in edit mode. Otherwise, it will be the initial overlay window.
 
 Restart the game to apply config changes.
 
