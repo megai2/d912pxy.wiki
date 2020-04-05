@@ -2,11 +2,19 @@ Welcome to the d912pxy wiki!
 
 [[Installing|Installing]]
 
+[[Custom configuration|Custom configuration]]
+
+[[Shader packs|Shader packs]]
+
+Reporting various problems
+
 [[Reporting crashes|Reporting crashes]]
 
 [[Reporting visual errors|Reporting visual errors]]
 
 [[Reporting performance issues|Reporting performance issues]]
+
+Techy stuff
 
 [[HLSL recompilation and loading|HLSL recompilation and loading]]
 
@@ -14,7 +22,7 @@ Welcome to the d912pxy wiki!
 
 [[Release_pb build|Dx9-Dx12 performance benching enabled build info]]
 
-[[Custom configuration|Custom configuration]]
+
 
 
 
