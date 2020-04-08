@@ -26,7 +26,7 @@ Performance results are dependent on your hardware.
 
 1. Disable all overlay software. [Compatible overlays](https://github.com/megai2/d912pxy/issues/38)
 2. Delete all incompatible mods and mod files from the game's bin64 folder. Alternatively delete the entire bin64 folder and it will be recreated the next time you launch the game.
-3. Recommended: Update GPU drivers.
+3. Recommended: Update GPU drivers. Update msvc redist [from here](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
 4. Recommended: Select Windowed/Windowed Fullscreen in the game's graphics settings.
 5. Recommended: Disable Windows Defender (or whitelist d912pxy) due to false-triggers/intrusive checking/overprotection.
 6. Download the latest release [from here](https://github.com/megai2/d912pxy/releases). Alternatively, install the [addon manager](https://github.com/fmmmlee/GW2-Addon-Manager), use it to download d912pxy, and skip to step 10.
