@@ -8,7 +8,7 @@ Currently d912pxy works with
 Other tools like nvidia shadowplay, obs, discord overlay typically work, but can be unstable for some reasons.
 Note that compatibility on win7 is very very limited due to dx12 port to win7.
 
-Follow this naming rules to make specific addons work together:
+Use the [addon manager](https://github.com/fmmmlee/GW2-Addon-Manager) or follow these naming rules to make specific addons work together:
 
     ReShade should be installed as dxgi.dll and have dx12 support (version 4.3 and up) (probably you need to put it next to Gw2-64.exe) 
 
