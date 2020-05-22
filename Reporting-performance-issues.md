@@ -39,4 +39,4 @@ All "off" should yield uncapped fps.
   9. Set "perf_graph=1" in config.
   10. Run game, try to repeat performance drop 2-3 times, better with a timestamp from the game start.
   11. Exit the game properly, with no crash.
-  12. Report [here](https://github.com/megai2/d912pxy/issues/67) with a logfile from P7logs(next to game executable) and d912pxy/dx12_perf_graph.html.
+  12. Report [here](https://github.com/megai2/d912pxy/issues/) with a logfile from P7logs(next to game executable) and d912pxy/dx12_perf_graph.html.
