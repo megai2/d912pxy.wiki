@@ -11,7 +11,7 @@
 **Please note:** the minimum requirements listed above are just an estimate - it is not guaranteed that it will work with these specs.
 
 **Recommended:**
-1. Windows 10 x64
+1. Windows 10 x64 (update to the latest build)
 2. DirectX 12 capable GPU with feature level 11_1 support
 3. 4GB VRAM
 4. 16GB RAM
