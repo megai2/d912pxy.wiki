@@ -19,7 +19,7 @@
 
   (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
 
-  If you see something related to missing DLL file, also try to install MSVC redistributable 
+  If you see something related to missing DLL file, or DLL can't be loaded, also try to install MSVC redistributable 
  
   (link to vc redist https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads)
 
