@@ -15,7 +15,7 @@
   
   (nvidia driver https://www.nvidia.com/Download/index.aspx)
 
-  (amd driver https://www.amd.com/ru/support)
+  (amd driver https://www.amd.com/support)
 
   (link to dx9 https://www.microsoft.com/en-us/download/details.aspx?id=34429)
 
