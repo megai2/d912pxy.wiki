@@ -259,7 +259,7 @@ Decreasing will increase CPU usage and reduce RAM usage but increase recreation 
 
 Time to wait after object deletion. 
 
-**Default**: 250
+**Default**: 50
 
 **Valid values**: 0-INF
 
