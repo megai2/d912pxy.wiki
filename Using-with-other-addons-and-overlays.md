@@ -4,6 +4,8 @@ Currently d912pxy works with
 2. GW2Radial - customizable radial menu overlay to select a mount, novelty item and more https://github.com/Friendly0Fire/GW2Radial
 3. ReShade 4.3 - generic post-processing injector for games and video software https://reshade.me/
 4. GW2 Taco - Guild Wars 2 Tactical Overlay GW2 http://www.gw2taco.com/
+5. Blish HUD - https://github.com/blish-hud/Blish-HUD
+6. Virtually any other overlay that working without d3d injection or works via addon loader
 
 Other tools like nvidia shadowplay, obs, discord overlay typically work, but can be unstable for some reasons.
 Note that compatibility on win7 is very very limited due to dx12 port to win7.
