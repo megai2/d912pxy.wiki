@@ -1,4 +1,3 @@
-## July 28th 2020 game update has broken character portraits across the entire game while using d912pxy, awaiting fix for depth buffer from ArenaNet
 
 Open the config.ini file found in your d912pxy folder. The file gets generated automatically after starting the game for the first time with the addon installed.
 
