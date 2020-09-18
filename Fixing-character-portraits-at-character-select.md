@@ -1,3 +1,4 @@
+##  Doesn't work on version 2.3 pre-release
 
 Open the config.ini file found in your d912pxy folder. The file gets generated automatically after starting the game for the first time with the addon installed.
 
