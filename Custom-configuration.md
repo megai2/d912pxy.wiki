@@ -337,68 +337,17 @@ Increasing this value will decrease RAM and VRAM usage, and induce CPU based stu
 
 Shader database configuration
 
-### **keep_pairs** 
+### **precompile_limit**
 
-Keep or delete unused shader pairs
+Limit on how much shaders will be precompiled on startup
 
-**Default**: 1
+**Default**: 10000
 
-**Valid values**: 0-1
-
-**Comment**: 
-
-If 1 - keeps shader pairs after original shader deletion.
-
-If 0 - Immediately deletes them.
-
-Keeping shader pairs helps the rare occurance of (gw2::device_uncache) which causes lag, but increases RAM/VRAM usage on long game sessions.
-Also needed for the PSO precompile feature.
-
-***
-
-### **load_pso_cache**
-
-Controls PSO cache loading
-
-**Default**: 0
-
-**Valid values**: 0-1
+**Valid values**: 0-INF
 
 **Comment**: 
 
-When enabled, this fixes missing graphics/delayed graphics/pop-ins/wrong looking texturing/long graphics load time, 
-
-if enough data is present in PSO cache
-
-Will not work without keep_pairs=1 and vfs precache mask enabled for PSO related bids
-
-```
-0 - do not load pso cache at startup
-1 - load PSO cache & precompile PSOs at startup
-```
-
-This will increase memory usage from startup. 
-
-***
-
-### **save_pso_cache**
-
-Controls PSO cache saving
-
-**Default**: 0
-
-**Valid values**: 0-1
-
-**Comment**: 
-
-```
-0 - disable
-1 - save PSO cache & precompile list data
-```
-
-This will lower performance if enabled
-
-Continuously running the game with this value set to 1 will keep increasing amount of PSO to precompile (i.e. the game will keep increasing amounts of used RAM/VRAM that is used if pso cache loading is enabled).
+Increasing this value will reduce object pop-ins, but increase RAM usage and game startup time
 
 ***
 
@@ -416,24 +365,6 @@ Helps with debugging shaders. Default is 1
 
 ***
 
-### **enable_profiling** 
-
-Enables shader profiling mode to be used for draw calls
-
-**Default**: 0
-
-**Valid values**: 0-1
-
-**Comment**: 
-
-Set 1 to write shader profiles. Shader profiles define HLSL recompilation result.
-
-Consider setting this option to 1 only if YOU KNOW WHAT YOU DOING OR FOLLOWING SOME INSTRUCTIONS!
-
-Read more here: https://github.com/megai2/d912pxy/wiki/HLSL-recompilation-and-loading#shader-profiles
-
-***
-
 ### **force_unused_regs** 
 
 Forces HLSL recompiler to define unused registers
@@ -445,27 +376,6 @@ Forces HLSL recompiler to define unused registers
 **Comment**: 
 
 Obsolete, not use
-
-***
-
-### **allow_realtime_checks** 
-
-Defines how to handle DX9 shader binding realtime checks
-
-**Default**: 0
-
-**Valid values**: 0-1
-
-**Comment**: 
-
-Setting 1 will enable realtime checks making every PSO-VS-PS triplet checked for compatibility in realtime.
-
-This "checking" will generate a big amount of derived HLSL code. 
-
-On one side it fixes some wrongly/non-clear defined shader IO signatures, on other side d912pxy will use more VRAM,RAM, disk space and more CPU time will be spend on recompilation (more load-ins).
-
-Set this to 1 if there's permanently missing geometry (funny, but you actually don't see geometry).
-Clear the shader cache completely before setting this option to 1.
 
 ***
 
