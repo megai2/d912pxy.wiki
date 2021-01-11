@@ -17,6 +17,7 @@ The config.ini file is divided into the following sections:
 1. [**[log]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#log) 
 1. [**[upload]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#upload) 
 1. [**[batching]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#batching) 
+1. [**[dx]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#dx) 
 1. [**[misc]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#misc) 
 1. [**[compat]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#compat) 
 1. [**[vfs]**](https://github.com/megai2/d912pxy/wiki/Custom-configuration#vfs) 
