@@ -1030,12 +1030,12 @@ Enables/Disables extra features.
 
 **Comment**: 
 
-If this value is set to 0 none of extra features will work.
-If this value is set to 1 features enabled in this config section will be used.
+If this value is set to 0 **none** of the extra features listed below will be enabled. 
+If this value is set to 1 features enabled in this config section will be initiated.
 
 Expect a performance regression when using all extra features.
 
-
+Note that the overlay's visibility cannot be toggled during play if the above value is set to 0 during launch. As such, there is currently no default hidden-state option available. 
 
 ## **fps_limit**
 
