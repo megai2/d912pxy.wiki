@@ -18,7 +18,7 @@ Extended text guide:
 ```
 
 1. Remove any other old d912pxy folder.
-2. Unpack the d912pxy archive from [releases](https://github.com/megai2/d912pxy/releases) next to 64-bit Client.exe
+2. Unpack the d912pxy archive from [releases](https://linkify.me/tUiJRCp) next to 64-bit Client.exe
 3. Install via installer or copy "d912pxy/dll/release/d3d9.dll" next to "Client.exe".
 4. Rename "d912pxy/bns_config.ini" file to "d912pxy/config.ini".
 5. Take ownership of game installation directory.
